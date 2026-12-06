@@ -1,8 +1,19 @@
 <!doctype html>
 <html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
 <title>Mina prov · GI-onkologi</title><link rel="stylesheet" href="./mina-prov.css"><script src="./mina-prov.js" defer></script>
+<script src="./gi-musik.js?v=2" defer></script>
+<style>
+#music-controls:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.75rem}
+#music-controls button{min-height:44px;padding:0 .8rem;border:1px solid #639383;border-radius:.7rem;background:#233f35;color:inherit;font:inherit;font-size:.85rem;cursor:pointer}
+#music-volume-label:not([hidden]){display:inline-flex;align-items:center;gap:.5rem;font-size:.85rem}
+#music-volume{width:5rem;min-height:44px;accent-color:#a9dfcb}
+</style>
 </head><body class="mine-page"><main class="mine-shell">
-<header><a href="./index.html">Tillbaka till startsidan</a><h1>Mina prov</h1><p>Spara dina resultat och hitta tillbaka till det du vill repetera. Du kan alltid göra proven utan profil.</p></header>
+<header><a href="./index.html">Tillbaka till startsidan</a>
+<div id="music-controls" role="group" aria-label="Bakgrundsmusik" hidden>
+<button id="music-toggle" aria-label="Bakgrundsmusik" aria-pressed="true" type="button">♫ Musik på</button>
+<label id="music-volume-label" hidden><span>Volym</span><input id="music-volume" type="range" min="0" max="100" value="70"></label>
+</div><audio id="background-music" preload="none" loop hidden data-src="./nordiska-toner.mp3?v=2"></audio><h1>Mina prov</h1><p>Spara dina resultat och hitta tillbaka till det du vill repetera. Du kan alltid göra proven utan profil.</p></header>
 <p class="mine-status" id="mine-status" role="status" aria-live="polite"></p>
 <section class="mine-panel" id="mine-account" aria-label="Profil och provhistorik"><noscript>Du behöver aktivera JavaScript för att använda Mina prov.</noscript></section>
 <p><small>Profilen använder ett alias, inte mejl eller telefonnummer. Resultaten kopplas inte till forumet och visas inte för andra besökare. Använd inte patientuppgifter. För att begränsa kodgissning sparas en tillfällig kontrollnyckel för anslutningen i stället för rå IP-adress.</small></p>

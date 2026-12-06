@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Kliniska övningsprov i gastrointestinal onkologi för specialister och ST-läkare. Svenska och norska riktlinjer, kliniska fall och facit.">
+<meta name="description" content="Kliniska övningsprov i GI-onkologi för specialister och blivande onkologer. Träna med kliniska fall, facit och källor från Sverige, Norge och USA.">
 <link rel="canonical" href="https://markuslonk.github.io/">
-<title>GI-onkologiproven | Kliniska övningsprov i GI-onkologi</title>
+<title>GI-onkologi | Kliniska övningsprov</title>
 <style>
 :root{color-scheme:dark;--white:#fffaf4;--gutter:clamp(18px,5vw,76px)}
 *{box-sizing:border-box}body{margin:0;background:#142924;color:var(--white);font:16px/1.55 system-ui,sans-serif;min-height:100svh}
@@ -122,6 +122,8 @@ button:hover{background:#344940}button:focus-visible,.card:focus-visible{outline
 .music-volume{display:inline-flex;align-items:center;gap:6px;padding:0 8px;min-height:44px;border-radius:999px;background:#14231fe8;font-size:.78rem}
 .music-volume input{width:68px;min-height:36px;accent-color:#a9dfcb}
 @media(max-width:600px){.top{flex-wrap:wrap;gap:5px 8px;padding-block:9px}.top .control{margin-left:auto}.tag{width:100%}.heading-label{display:none}.music-controls{flex-wrap:wrap}}
+.hero .hero-subtitle{font-size:clamp(1.04rem,2.2vw,1.35rem);font-weight:650;max-width:42ch;margin-top:clamp(12px,2.2vh,20px)}
+.hero .hero-intro{font-size:clamp(.96rem,1.65vw,1.12rem);max-width:46ch;margin-top:.58rem;text-wrap:pretty}
 </style>
 <link rel="stylesheet" href="./mina-prov.css">
 </head>
@@ -134,7 +136,7 @@ button:hover{background:#344940}button:focus-visible,.card:focus-visible{outline
 </div>
 <header class="top wrap"><span class="tag">Kliniska övningsprov</span><span class="heading-label" aria-hidden="true"></span><span class="music-controls" id="music-controls" role="group" aria-label="Bakgrundsmusik" hidden><button id="music-toggle" class="music-toggle" aria-label="Bakgrundsmusik" aria-pressed="false" type="button">♫ Musik av</button><label id="music-volume-label" class="music-volume" hidden><span>Volym</span><input id="music-volume" type="range" min="0" max="100" step="5" value="70"></label></span><audio id="background-music" preload="none" loop hidden data-src="./nordiska-toner.mp3?v=2"></audio><div class="control" role="group" aria-label="Bakgrundsbilder" hidden><button id="pause" type="button">Pausa</button><button id="prev" type="button" aria-label="Föregående bild">←</button><span class="count" aria-label="Bild 1 av 28">1/28</span><button id="next" type="button" aria-label="Nästa bild">→</button></div></header>
 <main class="wrap">
- <div class="hero"><h1>GI-onkologiproven</h1><p class="lede">Öva i din egen takt. För specialister och läkare under specialistutbildning.</p></div>
+ <div class="hero"><h1>GI-onkologi</h1><p class="lede hero-subtitle">Kliniska övningsprov för specialister och blivande onkologer</p><p class="lede hero-intro">Pröva dina kliniska beslut, upptäck vad du vill fördjupa och läs vidare i källorna.</p></div>
  <section class="select country-view" data-view="start" aria-labelledby="valj">
  <h2 id="valj" tabindex="-1">Välj land</h2>
  <nav class="flags" aria-label="Välj land">
@@ -192,7 +194,7 @@ button:hover{background:#344940}button:focus-visible,.card:focus-visible{outline
   <p>Hittat ett oklart fall, ett tveksamt facit eller något som fungerar särskilt bra? Ange provets namn och det fasta numret i ringen om synpunkten gäller en särskild fråga. Bifoga gärna ett ändringsförslag eller en källänk.</p>
   <p class="feedback-note">Skicka inga patientuppgifter.</p></div>
   <div class="feedback-contact"><strong>Markus Lindqvist</strong>
-  <a href="mailto:markuslindkvist@yahoo.se?subject=Synpunkt%20p%C3%A5%20GI-onkologiproven&amp;body=Prov%20och%20spr%C3%A5kversion%3A%20%0D%0AFr%C3%A5genummer%20eller%20b%C3%B6rjan%20av%20fr%C3%A5getexten%3A%20%0D%0ASynpunkt%3A%20%0D%0A%C3%84ndringsf%C3%B6rslag%20eller%20k%C3%A4ll%C3%A4nk%20%28frivilligt%29%3A%20%0D%0A" class="feedback-link">markuslindkvist@yahoo.se</a></div>
+  <a href="mailto:markuslindkvist@yahoo.se?subject=Synpunkt%20p%C3%A5%20GI-onkologi&amp;body=Prov%20och%20spr%C3%A5kversion%3A%20%0D%0AFr%C3%A5genummer%20eller%20b%C3%B6rjan%20av%20fr%C3%A5getexten%3A%20%0D%0ASynpunkt%3A%20%0D%0A%C3%84ndringsf%C3%B6rslag%20eller%20k%C3%A4ll%C3%A4nk%20%28frivilligt%29%3A%20%0D%0A" class="feedback-link">markuslindkvist@yahoo.se</a></div>
   <details class="feedback-forum" id="feedback-forum">
     <summary>Öppna frågeforumet</summary>
     <p>Skriv en synpunkt eller svara med ett valfritt namn. <a href="https://gi-onkologiprovens-forum.fairyduck514.chatgpt.site/" target="_blank" rel="noopener">Öppna i eget fönster</a></p>
@@ -206,7 +208,7 @@ button:hover{background:#344940}button:focus-visible,.card:focus-visible{outline
  <div class="credit"><p><strong>Av onkolog Markus Lindqvist.</strong> Fristående utbildningsmaterial, inte ett officiellt specialistprov eller beslutsstöd för enskilda patienter.</p><p><strong>Bildkälla: Bilder från Norden.</strong> Markus Lindqvist, Gabriel Ronge Lindqvist och Johannes Ronge Lindqvist.</p><p class="music-credit"><strong>Musik:</strong> <a href="https://commons.wikimedia.org/wiki/File:Brudmarsch_fr%C3%A5n_Oviken_-_SMV_-_SVA_BB_5338_01.wav">Brudmarsch från Oviken</a>. Statens musikverk / Svenskt visarkiv, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.sv">CC0</a>. Anpassad ljudnivå och mjuka toningar.</p></div>
  
 </footer>
-<script src="./gi-musik.js?v=1" defer></script>
+<script src="./gi-musik.js?v=2" defer></script>
 <script src="./bildspel.js?v=4" defer></script>
 <script src="./provval.js" defer></script>
 <script>
@@ -216,7 +218,7 @@ button:hover{background:#344940}button:focus-visible,.card:focus-visible{outline
  details.addEventListener('toggle',()=>{
    if(details.open&&!mount.firstChild){
      const frame=document.createElement('iframe');
-     frame.title='Frågeforum för GI-onkologiproven';
+     frame.title='Frågeforum för GI-onkologi';
      frame.src='https://gi-onkologiprovens-forum.fairyduck514.chatgpt.site/';
      frame.referrerPolicy='no-referrer';
      mount.append(frame);

@@ -4,35 +4,45 @@
   const audio = document.getElementById('background-music');
   const volume = document.getElementById('music-volume');
   const volumeLabel = document.getElementById('music-volume-label');
-  if (!audio?.canPlayType('audio/mpeg')) return;
+  if (!controls || !button || !volume || !volumeLabel || !audio?.canPlayType('audio/mpeg')) return;
+
   const exam = controls.dataset.scope === 'exam';
-  const no = document.documentElement.lang === 'nb' || document.documentElement.lang === 'nn';
-  const offKey = 'gi-home-music-off', volumeKey = 'gi-home-music-volume', timeKey = 'gi-music-position-v2';
-  const get = (key, session = false) => { try { return (session ? sessionStorage : localStorage).getItem(key); } catch (_) { return null; } };
-  const set = (key, value, session = false) => { try { (session ? sessionStorage : localStorage).setItem(key, value); } catch (_) {} };
-  const clamp = v => Math.max(0, Math.min(1, v));
-  function homeLevel() { const v = get(volumeKey); return v !== null && Number.isFinite(Number(v)) ? clamp(Number(v)) : .7; }
-  let level = Math.round(homeLevel() * (exam ? 80 : 100)) / 100;
-  let wanted = get(offKey) !== '1', pending = false, blocked = false, failed = false;
+  const no = ['nb', 'nn'].includes(document.documentElement.lang);
+  const choiceKey = 'gi-music-choice-v1', volumeKey = 'gi-home-music-volume', timeKey = 'gi-music-position-v2';
+  const get = (key, persistent = false) => { try { return (persistent ? localStorage : sessionStorage).getItem(key); } catch (_) { return null; } };
+  const set = (key, value, persistent = false) => { try { (persistent ? localStorage : sessionStorage).setItem(key, value); } catch (_) {} };
+  const clamp = n => Math.max(0, Math.min(1, n));
+  const getLevel = () => {
+    const v = get(volumeKey, true);
+    return Math.round((v !== null && Number.isFinite(Number(v)) ? clamp(Number(v)) : .7) * (exam ? 80 : 100)) / 100;
+  };
+
+  let level = getLevel(), wanted = get(choiceKey) !== 'off';
+  let pending = false, retryRequested = false, attention = false, leaving = false;
   let context, gain;
   let nativeVolume = false;
   try { audio.volume = .6; nativeVolume = Math.abs(audio.volume - .6) < .01; } catch (_) {}
   const AudioEngine = window.AudioContext || window.webkitAudioContext;
-  const paint = () => {
-    const playing = wanted && !audio.paused && !audio.error && (!context || context.state === 'running');
-    button.setAttribute('aria-pressed', String(playing));
-    button.textContent = playing ? (no ? '♫ Musikk på' : '♫ Musik på')
-      : (blocked && wanted) ? (no ? '♫ Start musikken' : '♫ Starta musik')
-      : (failed && wanted) ? (no ? '♫ Prøv igjen' : '♫ Försök igen')
-      : (no ? '♫ Musikk av' : '♫ Musik av');
-  };
+  const retry = document.createElement('button');
+  retry.type = 'button';
+  retry.className = button.className;
+  retry.textContent = no ? 'Start lyd' : 'Starta ljudet';
+  retry.hidden = true;
+  controls.append(retry);
+
+  function paint() {
+    const playing = !audio.paused && !audio.error && (!context || context.state === 'running');
+    button.setAttribute('aria-pressed', String(wanted));
+    button.textContent = wanted ? (no ? '♫ Musikk på' : '♫ Musik på') : (no ? '♫ Musikk av' : '♫ Musik av');
+    retry.hidden = !wanted || playing || !attention;
+  }
   function applyLevel() {
     if (nativeVolume) audio.volume = level;
-    else if (gain) gain.gain.value = level;
+    else if (gain) { gain.gain.value = level; audio.muted = false; }
     else audio.muted = level === 0;
   }
-  function initializeGain(gesture) {
-    if (nativeVolume || !AudioEngine || context || !gesture) return;
+  function initializeGain() {
+    if (nativeVolume || !AudioEngine || context) return;
     try {
       const engine = new AudioEngine();
       const adjustment = engine.createGain();
@@ -43,70 +53,92 @@
       gain = adjustment;
       audio.muted = false;
       engine.addEventListener('statechange', paint);
-    } catch (_) {
-      volumeLabel.hidden = true;
-    }
+    } catch (_) { volumeLabel.hidden = true; }
   }
   function restore() {
-    const at = Number(get(timeKey, true));
-    if (Number.isFinite(at) && at > 0 && Number.isFinite(audio.duration) && audio.duration > 0) {
+    const at = Number(get(timeKey));
+    if (at >= 0 && Number.isFinite(at) && Number.isFinite(audio.duration) && audio.duration > 0) {
       try { audio.currentTime = at % audio.duration; } catch (_) {}
     }
   }
   function rememberPosition() {
-    if (audio.readyState > 0 && Number.isFinite(audio.currentTime)) set(timeKey, String(audio.currentTime), true);
+    if (audio.readyState > 0 && Number.isFinite(audio.currentTime)) set(timeKey, String(audio.currentTime));
   }
   function start(gesture = false) {
-    if (!wanted) return;
-    if (!nativeVolume && AudioEngine && !gesture && !context) { blocked = true; paint(); return; }
-    initializeGain(gesture);
-    if (context && context.state !== 'running' && gesture) context.resume().then(paint).catch(() => {});
-    if (pending) return;
+    if (!wanted || leaving) return;
+    if (!nativeVolume && AudioEngine && !gesture && !context) { attention = true; paint(); return; }
+    if (gesture) {
+      initializeGain();
+      if (context && context.state !== 'running') context.resume().then(paint, paint);
+    }
+    if (!audio.paused && !audio.error) return;
+    if (pending && !gesture) return;
+    // A fresh trusted click can grant permission even while a previous attempt is settling.
+    pending = true;
+    retryRequested = false;
     if (!audio.hasAttribute('src') || audio.error) {
       const hadError = Boolean(audio.error);
       audio.src = audio.dataset.src;
       if (hadError) audio.load();
     }
-    pending = true; blocked = false; failed = false;
-    audio.play().then(() => {
-      if (!wanted) audio.pause();
-      if (context && context.state !== 'running') blocked = true;
-    }).catch(error => {
-      blocked = wanted && error.name === 'NotAllowedError';
-      failed = wanted && !blocked && error.name !== 'AbortError';
-    }).finally(() => { pending = false; paint(); });
+    const attempt = audio.play();
+    retryRequested = attempt;
+    Promise.resolve(attempt).then(() => {
+      if (!wanted || leaving) audio.pause();
+      else attention = !!context && context.state !== 'running';
+    }, () => {
+      if (attempt === retryRequested) attention = wanted && !leaving;
+    }).finally(() => {
+      if (attempt === retryRequested) pending = false;
+      paint();
+    });
   }
   button.addEventListener('click', () => {
-    if (wanted && !blocked && (!audio.paused || pending)) {
-      wanted = false; blocked = false; failed = false;
-      set(offKey, '1'); rememberPosition(); audio.pause(); paint();
-    } else {
-      wanted = true; set(offKey, '0'); start(true);
-    }
+    wanted = !wanted;
+    set(choiceKey, wanted ? 'on' : 'off');
+    attention = false;
+    if (wanted) start(true);
+    else { rememberPosition(); audio.pause(); }
+    paint();
   });
+  retry.addEventListener('click', () => start(true));
   document.addEventListener('click', event => {
-    if (event.isTrusted && !controls.contains(event.target) && wanted && blocked) start(true);
+    if (event.isTrusted && !controls.contains(event.target) &&
+        (audio.paused || (context && context.state !== 'running'))) start(true);
   }, true);
   volume.addEventListener('input', () => {
     level = clamp(Number(volume.value) / 100);
-    if (!exam) set(volumeKey, String(level));
-    if (wanted && blocked) start(true);
+    if (!exam) set(volumeKey, String(level), true);
     applyLevel();
+    start(true);
   });
   audio.addEventListener('loadedmetadata', restore);
   audio.addEventListener('play', paint);
-  audio.addEventListener('pause', paint);
-  audio.addEventListener('error', () => { failed = true; paint(); });
-  window.addEventListener('pagehide', () => { rememberPosition(); audio.pause(); });
+  audio.addEventListener('pause', () => {
+    if (wanted && !leaving) attention = true;
+    paint();
+  });
+  audio.addEventListener('error', () => { attention = wanted; paint(); });
+  window.addEventListener('pagehide', () => {
+    leaving = true;
+    if (!audio.paused) rememberPosition();
+    audio.pause();
+  });
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
-    wanted = get(offKey) !== '1';
+    leaving = false;
+    wanted = get(choiceKey) !== 'off';
+    if (!exam) {
+      level = getLevel();
+      volume.value = String(Math.round(level * 100));
+      applyLevel();
+    }
     restore();
     if (wanted) start(); else audio.pause();
     paint();
   });
-  window.addEventListener('storage', event => {
-    if (event.key === offKey && event.newValue === '1') { wanted = false; audio.pause(); paint(); }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && audio.paused) start();
   });
   volume.value = String(Math.round(level * 100));
   volumeLabel.hidden = !nativeVolume && !AudioEngine;
