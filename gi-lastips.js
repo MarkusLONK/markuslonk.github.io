@@ -18,9 +18,12 @@
   let mapped=0, correct=0, misses=0, legacy=0;
   for(const [edition,records] of Object.entries(data.evidence||{})){
    if(!Object.hasOwn(index,edition)||!Array.isArray(records))continue;
-   for(const [id,status,at] of records){
+   const used=new Set();
+   for(const [id,status,at,version] of records){
     const meta=index[edition][id];if(!meta||![0,1,2].includes(status)||!Number.isFinite(at))continue;
-    const [area,family,chapter,url]=meta;
+    const [area,family,chapter,url,minVersion]=meta;
+    if(used.has(id)||(minVersion&&(version??1)<minVersion))continue;
+    used.add(id);
     if(!areas.has(area))areas.set(area,{families:new Map(),refs:[],misses:0,correct:0,legacy:0});
     const group=areas.get(area), familyKey=edition+'|'+family;
     if(!group.families.has(familyKey))group.families.set(familyKey,{wrong:0,right:0});

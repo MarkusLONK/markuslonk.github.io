@@ -34,7 +34,7 @@
  const sourceText=q=>q.sourceUrl?q.page:'GI-kompendiet, 3 mars 2026, s. '+q.page;
  function source(el,q){
   let src;try{src=new URL(q.sourceUrl)}catch{}
-  if(src?.protocol==='https:'&&['www.helsedirektoratet.no','kunskapsbanken.cancercentrum.se','cancercentrum.se','www.cancer.gov','cancer.gov','www.fda.gov','fda.gov'].includes(src.hostname)){
+  if(src?.protocol==='https:'&&["cancer.gov","cancercentrum.se","doi.org","ecog-acrin.org","fda.gov","kunskapsbanken.cancercentrum.se","pmc.ncbi.nlm.nih.gov","pubmed.ncbi.nlm.nih.gov","www.annalsofoncology.org","www.asge.org","www.cancer.gov","www.ema.europa.eu","www.esmo.org","www.fda.gov","www.helsedirektoratet.no","www.sciencedirect.com"].includes(src.hostname)){
    const a=link(el,sourceText(q),src.href);a.target='_blank';a.rel='noopener noreferrer';
   }else add(el,'span',sourceText(q));
  }
@@ -63,8 +63,8 @@
    if(!topics.has(q.topic))topics.set(q.topic,[]);topics.get(q.topic).push({q,choice});
   }
   if(!a.missed.length)add(parent,'p','Inga felsvar i den här omgången.');
-  if(unavailable.length)add(parent,'p','Följande frågor finns inte längre i den aktuella provbanken: '+unavailable.map(x=>'#'+x).join(', ')+'.');
-  if(historical&&a.missed.length)add(parent,'p','Poängen gäller när provet gjordes. Frågor, facit och referenser visas från den senaste provversionen.', 'mine-note');
+  if(unavailable.length)add(parent,'p','Följande frågetexter är inte tillgängliga för den här versionen: '+unavailable.map(x=>'#'+x).join(', ')+'.');
+  if(historical&&a.missed.length)add(parent,'p','Här visas resultat, frågor och tidigare facit från versionen du svarade på. Äldre facit kan ha rättats senare. Kontrollera alltid den aktuella källan.', 'mine-note');
   if(topics.size){
    add(parent,'h3','Vad kan jag läsa vidare om?');
    const ul=add(parent,'ul',null,'mine-study');
@@ -89,7 +89,8 @@
    for(const {q,choice} of items){
     const article=add(group,'article',null,'mine-report-item');
     add(article,'h4','Fråga '+q.questionNo);add(article,'p',clean(q.q));
-    if(!historical&&q.choices?.[choice])add(article,'p','Ditt svar: '+clean(q.choices[choice]));
+    if(historical&&q.historicalRevision)add(article,'p','Den här frågan har ändrats. Nedan visas det historiska facit som användes när provet rättades, inte en aktuell rekommendation.','mine-note');
+    if(q.choices?.[choice])add(article,'p','Ditt svar: '+clean(q.choices[choice]));
     const answer=add(article,'p');add(answer,'strong','Rätt svar: ');answer.append(clean(q.correct));
     add(article,'p',clean(q.why));const ref=add(article,'p','Källa: ');source(ref,q);
    }
@@ -124,16 +125,24 @@
   }
   if(current)void saveResult();
  }
- async function bankFor(exam){
+ async function bankFor(exam,version){
   if(!names[exam])throw Error('Provversionen gick inte att hitta.');
-  const r=await fetch('./'+exam+'.html');if(!r.ok)throw Error('Provfrågorna gick inte att hämta. Försök igen.');
+  const r=await fetch('./'+exam+'.html?granskning=20261206r2',{cache:'no-cache'});if(!r.ok)throw Error('Provfrågorna gick inte att hämta. Försök igen.');
   const t=await r.text(), match=t.match(/^const bank = (.*);$/m);
   if(!match)throw Error('Provfrågorna gick inte att läsa.');
-  return JSON.parse(match[1]);
+  const rows=JSON.parse(match[1]);
+  const release=Number(t.match(/^const bankRevision = (\d+);$/m)?.[1]||1);
+  if(version===2&&release!==2)return [];
+  if(version!==1&&version!==2)return [];
+  if(version===2||release===1)return rows;
+  const snapshot=t.match(/^const previousQuestions = (.*);$/m);
+  if(!snapshot)return [];
+  const original=JSON.parse(snapshot[1]);
+  return rows.map(q=>original[q.questionNo]?{...original[q.questionNo],historicalRevision:true}:q);
  }
  let briefIndex;
  function getStudyIndex(){
-  return briefIndex??=(fetch('./gi-lasindex.json?v=2',{cache:'no-cache'}).then(r=>{
+  return briefIndex??=(fetch('./gi-lasindex.json?v=20261206r2',{cache:'no-cache'}).then(r=>{
    if(!r.ok)throw Error('Ämnesregistret kunde inte hämtas.');
    return r.json();
   }).catch(e=>{briefIndex=null;throw e}));
@@ -233,7 +242,7 @@
    async function loadStudy(){
     studyContent.replaceChildren('Tar fram dina lästips …');
     try{
-     const data=await api('study');
+     const data=await api('study',{bankVersion:2});
      const index=data.history?await getStudyIndex():{};
      if(version===refresh&&profile())showStudy(studyContent,data,index);
     }catch(e){
@@ -264,20 +273,20 @@
      const acts=add(row,'div',null,'mine-actions');
      const open=button(acts,'Visa repetitionsblad',()=>run(open,async()=>{
       const {attempt}=await api('get',{id:a.id});
-      const bank=(attempt.missed.length||attempt.answers?.length)?await bankFor(attempt.exam):[];
+      const bank=(attempt.missed.length||attempt.answers?.length)?await bankFor(attempt.exam,attempt.bankVersion??1):[];
       if(version!==refresh||!profile())return;
       makeReport(detail,attempt,bank,{historical:true});
       if(Array.isArray(attempt.answers)){
        const answered=add(detail,'details',null,'mine-study-how mine-screen-only');
        add(answered,'summary','Visa alla dina svar i omgången');
-       add(answered,'p','Dina val visas med provets nuvarande svarstexter. Om en fråga har ändrats kan texten skilja sig från när du gjorde provet. Rätt och fel avser när du svarade.','mine-note');
+       add(answered,'p','Dina val och din poäng visas med frågans version vid provtillfället, när den finns tillgänglig.','mine-note');
        const missed=new Set(attempt.missed.map(([id])=>id)), questions=new Map(bank.map(q=>[q.questionNo,q]));
        const list=add(answered,'ol',null,'mine-focus-refs');
        for(const [id,choice] of attempt.answers){
         const q=questions.get(id), li=add(list,'li');
         add(li,'strong','Fråga '+id+' · '+(missed.has(id)?'Fel':'Rätt'));
         if(q){add(li,'p',clean(q.q));add(li,'p','Ditt svar: '+clean(q.choices?.[choice]));}
-        else add(li,'p','Frågan finns inte längre i den aktuella provbanken.');
+        else add(li,'p','Svarstexten finns inte tillgänglig för den här versionen. Poängen är oförändrad.');
        }
       }
      }));
