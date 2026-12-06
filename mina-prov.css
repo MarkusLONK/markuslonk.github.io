@@ -40,3 +40,16 @@
  .mine-report-item{break-inside:avoid}
  .gi-report-print a{text-decoration:underline}
 }
+
+.mine-focus{margin:1.3rem 0;padding:clamp(.8rem,3vw,1.15rem);border:1px solid #a6c5b7;border-radius:.9rem;background:#edf7f2;color:#172e26}
+.mine-focus h3{margin-top:0}
+.mine-focus-list{margin:.75rem 0;padding-inline-start:1.6rem}
+.mine-focus-item{padding:.55rem .2rem .75rem .12rem;border-top:1px solid #bfd6ca}
+.mine-focus-item>h4{margin:.15rem 0 .3rem}
+.mine-focus-item>p{margin:.25rem 0 .55rem}
+.mine-focus-refs{padding-inline-start:1.2rem;margin:.5rem 0;overflow-wrap:anywhere}
+.mine-focus-refs li+li{margin-top:.4rem}
+.mine-study-how{padding:.45rem 0;margin:.55rem 0}
+.mine-study-how summary{cursor:pointer;font-weight:650;padding:.45rem 0}
+.mine-study-how summary:focus-visible{outline:3px solid #52a68e;outline-offset:2px}
+@media print{.mine-focus{display:none}}

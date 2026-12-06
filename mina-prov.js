@@ -4,7 +4,7 @@
  const sessionKey='gi-profile-v1', pendingKey='gi-save-result-v1';
  const names={
  'prov-sverige':'Sverige · GI-kompendiet och RCC','prov-sverige-rcc':'Sverige · RCC',
- 'prov-norge-nynorsk':'Norge · Nynorsk','prov-norge-bokmal':'Norge · Bokmål','prov-norge-svenska':'Norge · på svenska'};
+ 'prov-norge-nynorsk':'Norge · Nynorsk','prov-norge-bokmal':'Norge · Bokmål','prov-norge-svenska':'Norge · på svenska','prov-usa-nci':'USA · NCI'};
  const dom=(tag,value,cls)=>{const e=document.createElement(tag);if(value!=null)e.textContent=value;if(cls)e.className=cls;return e};
  const clean=value=>{
   const input=String(value??'');
@@ -34,7 +34,7 @@
  const sourceText=q=>q.sourceUrl?q.page:'GI-kompendiet, 3 mars 2026, s. '+q.page;
  function source(el,q){
   let src;try{src=new URL(q.sourceUrl)}catch{}
-  if(src?.protocol==='https:'&&['www.helsedirektoratet.no','kunskapsbanken.cancercentrum.se','cancercentrum.se'].includes(src.hostname)){
+  if(src?.protocol==='https:'&&['www.helsedirektoratet.no','kunskapsbanken.cancercentrum.se','cancercentrum.se','www.cancer.gov','cancer.gov','www.fda.gov','fda.gov'].includes(src.hostname)){
    const a=link(el,sourceText(q),src.href);a.target='_blank';a.rel='noopener noreferrer';
   }else add(el,'span',sourceText(q));
  }
@@ -119,7 +119,7 @@
    save.disabled=true;status.textContent='Sparar omgången …';
    try{
     await api('save',{attempt:a});status.replaceChildren('Sparat. ');
-    link(status,'Visa Mina prov','./mina-prov.html');save.hidden=true;
+    link(status,'Visa Mina prov och lästips','./mina-prov.html#mina-lastips');save.hidden=true;
    }catch(e){status.textContent=e.message;save.disabled=false}
   }
   if(current)void saveResult();
@@ -130,6 +130,44 @@
   const t=await r.text(), match=t.match(/^const bank = (.*);$/m);
   if(!match)throw Error('Provfrågorna gick inte att läsa.');
   return JSON.parse(match[1]);
+ }
+ let briefIndex;
+ function getStudyIndex(){
+  return briefIndex??=(fetch('./gi-lasindex.json?v=1',{cache:'no-cache'}).then(r=>{
+   if(!r.ok)throw Error('Ämnesregistret kunde inte hämtas.');
+   return r.json();
+  }).catch(e=>{briefIndex=null;throw e}));
+ }
+ function showStudy(parent,data,index){
+  parent.replaceChildren();
+  if(!window.GILastips)throw Error('Lästipsen kunde inte laddas.');
+  const {top,mapped,legacy}=window.GILastips.score(data,index);
+  if(!top.length){
+   add(parent,'p',mapped?'Inga kvarstående felsvar bland de sparade frågorna. Fortsätt gärna träna på fler diagnoser.':'Gör en provomgång och spara den så visas dina första lästips här.');
+   return;
+  }
+  const ul=add(parent,'ol',null,'mine-focus-list');
+  for(const item of top){
+   const li=add(ul,'li',null,'mine-focus-item');
+   add(li,'h4',item.title);
+   const bases=[];
+   if(item.misses)bases.push(item.misses+(item.misses===1?' aktuellt felsvar':' aktuella felsvar'));
+   if(item.legacy)bases.push(item.legacy+(item.legacy===1?' äldre felsvar':' äldre felsvar'));
+   if(item.correct)bases.push(item.correct+' rätt inom området');
+   add(li,'p',bases.join(' · ')+(item.distinct===1?' · Begränsat underlag':''),'mine-note');
+   add(li,'p',item.guide);
+   const refs=add(li,'ul',null,'mine-focus-refs');
+   for(const ref of item.refs){
+    const row=add(refs,'li'); add(row,'strong',ref.region+': ');
+    source(row,{page:ref.chapter,sourceUrl:ref.url});
+    row.append(' (fråga '+ref.id+')');
+   }
+  }
+  const how=add(parent,'details',null,'mine-study-how');
+  add(how,'summary','Så väljs dina lästips');
+  add(how,'p','Lästipsen bygger på senast sparade svar. Nya felsvar och felsvar i flera olika typer av kliniska fall väger mer. Ett senare rätt svar på samma fråga ersätter det gamla felsvaret. De norska språkversionerna räknas som samma frågor. Läsråden gäller övning, inte en bedömning av klinisk kompetens.');
+  if(legacy)add(how,'p','Äldre prov sparade bara vilka frågor du fick fel på. De ger svagare lästips och räknas inte som en fullständig svarshistorik.');
+  add(how,'p','Källorna hålls isär eftersom riktlinjer kan skilja sig åt. Vid ändringar i vårdprogrammet, följ alltid den aktuella riktlinjen. Profilen rymmer upp till 300 sparade omgångar.');
  }
  function mount(root){
   let tab='login', page=0, refresh=0;
@@ -156,6 +194,7 @@
    if(tab==='create'){
     const l=add(form,'label','Upprepa koden');l.htmlFor='pin-confirm';
     again=add(form,'input');Object.assign(again,{id:'pin-confirm',type:'password',inputMode:'numeric',pattern:'[0-9]{4}',maxLength:4,required:true,autocomplete:'new-password'});
+    add(form,'p','Profilen sparar vilka frågor du besvarat, dina svarsalternativ och provresultat. Det används för personlig historik och lästips. Du kan radera din historik och profil.','mine-note');
     add(form,'p','Använd inte ditt riktiga namn eller en kod du använder någon annanstans. Du behöver komma ihåg koden: vi kan inte återställa den.','mine-note');
    }
    const submit=add(form,'button',tab==='create'?'Skapa min profil':'Logga in','mine-button mine-primary');
@@ -178,7 +217,7 @@
    const out=button(top,'Logga ut',()=>run(out,async()=>{
     await api('logout');clear(localStorage,sessionKey);clear(sessionStorage,pendingKey);tab='login';signedOut();announce('Du är utloggad.');
    }));
-   add(root,'p','Prov du avslutar medan du är inloggad sparas automatiskt.','mine-note');
+   add(root,'p','När du avslutar en omgång som inloggad sparas dina besvarade frågor automatiskt, även om du avslutar i förtid.','mine-note');
    const a=pending();
    if(a&&names[a.exam]){
     const banner=add(root,'section',null,'mine-callout');
@@ -188,6 +227,22 @@
     const b=button(actions,'Spara omgången',()=>run(b,async()=>{await api('save',{attempt:a});clear(sessionStorage,pendingKey);page=0;await history();announce('Omgången är sparad.')}),'mine-button mine-primary');
     button(actions,'Spara inte',()=>{clear(sessionStorage,pendingKey);void history()});
    }
+   const studyPanel=add(root,'section',null,'mine-focus');studyPanel.id='mina-lastips';
+   add(studyPanel,'h3','Dina prioriterade lästips');
+   const studyContent=add(studyPanel,'div');studyContent.setAttribute('aria-live','polite');
+   async function loadStudy(){
+    studyContent.replaceChildren('Tar fram dina lästips …');
+    try{
+     const data=await api('study');
+     const index=data.history?await getStudyIndex():{};
+     if(version===refresh&&profile())showStudy(studyContent,data,index);
+    }catch(e){
+     if(version!==refresh||!profile())return;
+     studyContent.replaceChildren();
+     add(studyContent,'p',e.message);button(studyContent,'Försök igen',()=>void loadStudy());
+    }
+   }
+   void loadStudy();
    add(root,'h3','Provhistorik');
    const listing=add(root,'div');listing.setAttribute('aria-live','polite');listing.append('Laddar provhistorik …');
    const detail=add(root,'div');
@@ -209,9 +264,22 @@
      const acts=add(row,'div',null,'mine-actions');
      const open=button(acts,'Visa repetitionsblad',()=>run(open,async()=>{
       const {attempt}=await api('get',{id:a.id});
-      const bank=attempt.missed.length?await bankFor(attempt.exam):[];
+      const bank=(attempt.missed.length||attempt.answers?.length)?await bankFor(attempt.exam):[];
       if(version!==refresh||!profile())return;
       makeReport(detail,attempt,bank,{historical:true});
+      if(Array.isArray(attempt.answers)){
+       const answered=add(detail,'details',null,'mine-study-how mine-screen-only');
+       add(answered,'summary','Visa alla dina svar i omgången');
+       add(answered,'p','Dina val visas med provets nuvarande svarstexter. Om en fråga har ändrats kan texten skilja sig från när du gjorde provet. Rätt och fel avser när du svarade.','mine-note');
+       const missed=new Set(attempt.missed.map(([id])=>id)), questions=new Map(bank.map(q=>[q.questionNo,q]));
+       const list=add(answered,'ol',null,'mine-focus-refs');
+       for(const [id,choice] of attempt.answers){
+        const q=questions.get(id), li=add(list,'li');
+        add(li,'strong','Fråga '+id+' · '+(missed.has(id)?'Fel':'Rätt'));
+        if(q){add(li,'p',clean(q.q));add(li,'p','Ditt svar: '+clean(q.choices?.[choice]));}
+        else add(li,'p','Frågan finns inte längre i den aktuella provbanken.');
+       }
+      }
      }));
      const del=button(acts,'Ta bort',()=>{if(!confirm('Ta bort just den här provomgången?'))return;void run(del,async()=>{await api('delete-attempt',{id:a.id});await history();announce('Omgången togs bort.')})});
      del.setAttribute('aria-label','Ta bort '+(names[a.exam]||'provet')+' från '+date(a.at));
