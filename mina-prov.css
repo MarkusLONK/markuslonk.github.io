@@ -1,0 +1,42 @@
+.mine-page{margin:0;background:#0d211c;color:#ecf8f2;font:1rem/1.55 system-ui,sans-serif;min-height:100vh}
+.mine-shell{max-width:800px;margin:auto;padding:clamp(16px,4vw,33px)}
+.mine-shell>header{margin-bottom:24px}.mine-shell h1{font:500 clamp(2.6rem,7vw,4.6rem)/1 Georgia,serif;margin:.5em 0 .25em}
+.mine-page a{color:#acf0d7;text-underline-offset:3px}.mine-page a:focus-visible,.mine-button:focus-visible,.mine-page input:focus-visible,.mine-settings summary:focus-visible{outline:3px solid #52a68e;outline-offset:3px}
+.mine-panel{background:#f7fbf8;color:#142924;border:1px solid #7c988e;border-radius:16px;padding:clamp(15px,3.5vw,25px);margin:0 0 20px;text-align:left}
+.mine-panel a{color:#0b5a49;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.mine-panel h2,.mine-panel h3,.mine-panel h4{color:inherit;margin:.5em 0 .35em;line-height:1.25}
+.mine-panel h2{font-size:1.45rem}.mine-panel h3{font-size:1.2rem}.mine-panel h4{font-size:1.05rem}
+.mine-panel p{color:inherit;margin:.45em 0 .7em}.mine-panel .mine-note{font-size:.93rem;color:#3b544a}
+.mine-panel label{display:block;margin-top:.75rem;font-weight:650}
+.mine-panel input{display:block;width:100%;max-width:22rem;min-height:44px;box-sizing:border-box;color:#142924;background:#fff;border:1px solid #6e8b7e;border-radius:8px;padding:8px 10px;font:inherit;margin-top:4px}
+.mine-actions,.mine-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:.65rem 0}
+.mine-top{justify-content:space-between;gap:12px}
+.mine-panel .mine-button,.mine-home .mine-button{font:600 1rem/1.3 system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:10px 14px;border-radius:8px;border:1px solid #557d70;background:#e8f2ed;color:#143b30;cursor:pointer;text-decoration:none;white-space:normal;text-align:center;margin:0;max-width:100%}
+.mine-panel .mine-button.mine-primary,.mine-home .mine-button.mine-primary{background:#185747;color:white;border-color:#185747}
+.mine-panel .mine-button:hover,.mine-home .mine-button:hover{filter:brightness(.92)}
+.mine-panel .mine-button:disabled{cursor:wait;opacity:.68}
+.mine-panel .mine-button.mine-danger{border-color:#953737;color:#771c1c;background:#fff5f5}
+.mine-panel .mine-button[hidden]{display:none}
+.mine-panel form>button{margin-top:.9rem!important}
+.mine-callout{background:#e5f1eb;border-left:4px solid #286f59;padding:10px 14px;margin:.75rem 0;border-radius:5px}
+.mine-attempt{border-top:1px solid #a7beb4;padding:.7rem 0}.mine-attempt .mine-actions{margin-bottom:.2rem}
+.mine-settings{margin-top:20px;border-top:1px solid #a7beb4;padding-top:12px}
+.mine-settings summary{min-height:44px;line-height:44px;cursor:pointer;color:#154438}
+.mine-status:empty{display:none}.mine-status{background:#e5f1eb;color:#142924;padding:10px 14px;border-radius:8px;margin-bottom:12px}
+.mine-report-topic{margin-top:1.3rem}.mine-report-item{border-top:1px solid #a7beb4;padding:12px 0}
+.mine-study{padding-left:1.3rem}.mine-study li{margin:0 0 .5em}
+.gi-report-print{margin-top:1rem;border-top:2px solid #729b8b;padding-top:1rem;overflow-wrap:anywhere}
+.mine-home{margin-top:16px;padding:12px 15px;max-width:540px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#142721f5;border:1px solid #ffffff5e;border-radius:12px}
+.mine-home p{color:#edf6f1;margin:0}
+@media(max-width:420px){.mine-results .mine-actions>.mine-button{flex:1 1 100%}}
+@media print{
+ @page{size:A4;margin:16mm}
+ body:has(.gi-report-print:not([hidden])){background:#fff!important;color:#000!important}
+ body:has(.gi-report-print:not([hidden])) :not(.gi-report-print,.gi-report-print *,:has(.gi-report-print)):not(html,body){display:none!important}
+ body:has(.gi-report-print:not([hidden])) :has(.gi-report-print){display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;background:#fff!important;color:#000!important;box-shadow:none!important;overflow:visible!important}
+ body .gi-report-print{display:block!important;margin:0;padding:0;border:0;background:white!important;color:#000!important;font:10.5pt/1.35 system-ui,sans-serif}
+ .gi-report-print *{color:#000!important;text-shadow:none!important}
+ .gi-report-print .mine-screen-only{display:none!important}.gi-report-print h2,.gi-report-print h3,.gi-report-print h4{break-after:avoid}
+ .mine-report-item{break-inside:avoid}
+ .gi-report-print a{text-decoration:underline}
+}
