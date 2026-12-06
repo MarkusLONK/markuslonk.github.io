@@ -48,7 +48,11 @@ button:hover{background:#344940}button:focus-visible,.card:focus-visible{outline
 .country-view.is-entering{animation:enter .32s ease both}@keyframes enter{from{opacity:.3;transform:translateX(10px)}to{opacity:1;transform:none}}
 @media(max-width:480px){.flag-link{grid-template-columns:1fr auto;column-gap:8px;row-gap:7px;min-height:80px;padding:9px 13px;font-size:1rem}.flag-link .flag{grid-column:1/-1;width:40px}.country-grid .card{max-width:none}}
 @media(prefers-reduced-motion:reduce){.country-view.is-entering{animation:none}}
-.card.gray{--accent:#d0d4d8;background:#272a2eee}.card.gray:hover{background:#3d4248}.card.turquoise{--accent:#73ecd9;background:#103734ee}.card.turquoise:hover{background:#16514a}</style>
+.card.gray{--accent:#d0d4d8;background:#272a2eee}.card.gray:hover{background:#3d4248}.card.turquoise{--accent:#73ecd9;background:#103734ee}.card.turquoise:hover{background:#16514a}
+.feedback{margin-top:clamp(26px,5vw,50px);padding:clamp(14px,3vw,24px);max-width:790px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;background:#142721f5;border:1px solid #ffffff5e;border-radius:13px}
+.feedback-copy{flex:1 1 360px;min-width:0}.feedback h2{font:500 1.4rem/1.2 Georgia,serif;margin-bottom:8px}.feedback p{font-size:.94rem}.feedback .feedback-note{font-size:.87rem;margin-top:8px;color:#d4e0d8}
+.feedback-contact{display:flex;flex-direction:column;min-width:0}.feedback-link{display:inline-flex;align-items:center;min-height:44px;color:#c3ead8;text-underline-offset:3px;overflow-wrap:anywhere;min-width:0}.feedback-link:focus-visible{outline:2px solid #fff;outline-offset:3px}
+</style>
 </head>
 <body>
 <div class="scenery" aria-hidden="true">
@@ -89,6 +93,13 @@ button:hover{background:#344940}button:focus-visible,.card:focus-visible{outline
   <li><a href="./prov-norge-nynorsk.html">Norske retningslinjer på nynorsk</a></li>
   <li><a href="./prov-norge-bokmal.html">Norske retningslinjer på bokmål</a></li>
  </ul></noscript>
+ <section class="feedback" aria-labelledby="feedback-title">
+  <div class="feedback-copy"><h2 id="feedback-title">Hjälp oss förbättra proven</h2>
+  <p>Hittat ett oklart fall, ett tveksamt facit eller något som fungerar särskilt bra? Ange provets namn och det fasta frågenumret om det visas. Annars räcker början av frågetexten. Bifoga gärna ett ändringsförslag eller en källänk.</p>
+  <p class="feedback-note">Skicka inga patientuppgifter.</p></div>
+  <div class="feedback-contact"><strong>Markus Lindqvist</strong>
+  <a href="mailto:markuslindkvist@yahoo.se?subject=Synpunkt%20p%C3%A5%20GI-onkologiproven&amp;body=Prov%20och%20spr%C3%A5kversion%3A%20%0D%0AFr%C3%A5genummer%20eller%20b%C3%B6rjan%20av%20fr%C3%A5getexten%3A%20%0D%0ASynpunkt%3A%20%0D%0A%C3%84ndringsf%C3%B6rslag%20eller%20k%C3%A4ll%C3%A4nk%20%28frivilligt%29%3A%20%0D%0A" class="feedback-link">markuslindkvist@yahoo.se</a></div>
+ </section>
 </main>
 <footer class="wrap">
  <div class="credit"><p><strong>Av onkolog Markus Lindqvist.</strong> Fristående utbildningsmaterial, inte ett officiellt specialistprov eller beslutsstöd för enskilda patienter.</p><p><strong>Bildkälla: Bilder från Norden.</strong> Markus Lindqvist, Gabriel Ronge Lindqvist och Johannes Ronge Lindqvist.</p></div>
