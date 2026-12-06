@@ -206,75 +206,7 @@ button:hover{background:#344940}button:focus-visible,.card:focus-visible{outline
  <div class="credit"><p><strong>Av onkolog Markus Lindqvist.</strong> Fristående utbildningsmaterial, inte ett officiellt specialistprov eller beslutsstöd för enskilda patienter.</p><p><strong>Bildkälla: Bilder från Norden.</strong> Markus Lindqvist, Gabriel Ronge Lindqvist och Johannes Ronge Lindqvist.</p><p class="music-credit"><strong>Musik:</strong> <a href="https://commons.wikimedia.org/wiki/File:Brudmarsch_fr%C3%A5n_Oviken_-_SMV_-_SVA_BB_5338_01.wav">Brudmarsch från Oviken</a>. Statens musikverk / Svenskt visarkiv, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.sv">CC0</a>. Anpassad ljudnivå och mjuka toningar.</p></div>
  
 </footer>
-<script>
-(() => {
-  const controls = document.getElementById('music-controls');
-  const button = document.getElementById('music-toggle');
-  const audio = document.getElementById('background-music');
-  const volume = document.getElementById('music-volume');
-  const volumeLabel = document.getElementById('music-volume-label');
-  if (!audio.canPlayType('audio/mpeg')) return;
-  const get = key => { try { return localStorage.getItem(key); } catch (_) { return null; } };
-  const save = (key, value) => { try { localStorage.setItem(key, value); } catch (_) {} };
-  const offKey = 'gi-home-music-off', volumeKey = 'gi-home-music-volume';
-  const remembered = get(volumeKey);
-  let wantsMusic = get(offKey) !== '1', waiting = false, pending = false, failed = false;
-  try {
-    audio.volume = .7;
-    if (Math.abs(audio.volume - .7) < .01) {
-      const level = remembered !== null && Number.isFinite(Number(remembered)) ? Math.min(1, Math.max(0, Number(remembered))) : .7;
-      audio.volume = level;
-      volume.value = String(Math.round(level * 100));
-      volumeLabel.hidden = false;
-    }
-  } catch (_) {}
-  const paint = () => {
-    const playing = wantsMusic && !audio.paused && !audio.error;
-    button.setAttribute('aria-pressed', String(playing));
-    button.textContent = playing ? '♫ Musik på' : waiting && wantsMusic ? '♫ Starta musik' : failed && wantsMusic ? '♫ Försök igen' : '♫ Musik av';
-    button.title = playing ? 'Stäng av bakgrundsmusiken' : 'Starta bakgrundsmusiken';
-  };
-  const tryPlay = () => {
-    if (!wantsMusic || pending) return;
-    if (!audio.hasAttribute('src') || audio.error) {
-      audio.src = audio.dataset.src;
-      if (audio.error) audio.load();
-    }
-    pending = true; waiting = false; failed = false;
-    audio.play().then(() => {
-      if (!wantsMusic) audio.pause();
-    }).catch(error => {
-      waiting = wantsMusic && error.name === 'NotAllowedError';
-      failed = wantsMusic && !waiting && error.name !== 'AbortError';
-    }).finally(() => { pending = false; paint(); });
-  };
-  audio.addEventListener('play', paint);
-  audio.addEventListener('pause', paint);
-  audio.addEventListener('error', () => { failed = true; paint(); });
-  const firstInteraction = event => {
-    if (!event.isTrusted || controls.contains(event.target) || !waiting || !wantsMusic) return;
-    tryPlay();
-  };
-  // Retry during the first real click if the browser rejected autoplay.
-  document.addEventListener('click', firstInteraction, true);
-  volume.addEventListener('input', () => {
-    audio.volume = Number(volume.value) / 100;
-    save(volumeKey, String(audio.volume));
-    if (!volumeLabel.hidden && waiting) tryPlay();
-  });
-  button.addEventListener('click', () => {
-    if (wantsMusic && (!audio.paused || pending)) {
-      wantsMusic = false; waiting = false; failed = false;
-      save(offKey, '1'); audio.pause(); paint();
-    } else {
-      wantsMusic = true; save(offKey, '0'); tryPlay();
-    }
-  });
-  controls.hidden = false;
-  paint();
-  tryPlay();
-})();
-</script>
+<script src="./gi-musik.js?v=1" defer></script>
 <script src="./bildspel.js?v=4" defer></script>
 <script src="./provval.js" defer></script>
 <script>
