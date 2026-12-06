@@ -52,6 +52,15 @@ button:hover{background:#344940}button:focus-visible,.card:focus-visible{outline
 .feedback{margin-top:clamp(26px,5vw,50px);padding:clamp(14px,3vw,24px);max-width:790px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;background:#142721f5;border:1px solid #ffffff5e;border-radius:13px}
 .feedback-copy{flex:1 1 360px;min-width:0}.feedback h2{font:500 1.4rem/1.2 Georgia,serif;margin-bottom:8px}.feedback p{font-size:.94rem}.feedback .feedback-note{font-size:.87rem;margin-top:8px;color:#d4e0d8}
 .feedback-contact{display:flex;flex-direction:column;min-width:0}.feedback-link{display:inline-flex;align-items:center;min-height:44px;color:#c3ead8;text-underline-offset:3px;overflow-wrap:anywhere;min-width:0}.feedback-link:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+.about-exams{margin-top:clamp(24px,4vw,42px);padding:clamp(16px,3vw,23px);max-width:790px;background:#142721f5;border:1px solid #ffffff5e;border-radius:13px}
+.about-exams h2{font:500 1.4rem/1.2 Georgia,serif;margin-bottom:10px}.about-exams p{max-width:68ch;color:#e6f0e9;font-size:1rem}.about-exams p+p{margin-top:.62rem}.about-exams+.feedback{margin-top:14px}
+
+.feedback-forum{flex:1 0 100%;width:100%;border-top:1px solid #ffffff43;padding-top:14px}
+.feedback-forum summary{width:fit-content;cursor:pointer;display:list-item;border:1px solid #96cbb7;background:#25463c;color:#f3fff9;padding:10px 15px;border-radius:8px;min-height:44px;font-weight:700}
+.feedback-forum summary:hover{background:#31594b}.feedback-forum summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.feedback-forum p{margin:8px 0;color:#e1efe7}.feedback-forum a{color:#c3ead8}
+.feedback-forum iframe{width:100%;height:clamp(515px,76vh,850px);display:block;border:1px solid #ffffff36;border-radius:10px;background:#142923}
 </style>
 </head>
 <body>
@@ -93,12 +102,22 @@ button:hover{background:#344940}button:focus-visible,.card:focus-visible{outline
   <li><a href="./prov-norge-nynorsk.html">Norske retningslinjer på nynorsk</a></li>
   <li><a href="./prov-norge-bokmal.html">Norske retningslinjer på bokmål</a></li>
  </ul></noscript>
+ <section class="about-exams" aria-labelledby="about-exams-title">
+  <h2 id="about-exams-title">Om sidan och proven</h2>
+  <p>Jag heter Markus Lindqvist och arbetar dagligen som klinisk onkolog (Senior Medical Consultant). Jag har svenskt specialistbevis i onkologi från Socialstyrelsen och har tagit fram proven för specialistläkare och ST-läkare som vill fördjupa sina kunskaper inom GI-onkologi.</p>
+  <p>Tanken är inte bara att få rätt, utan att resonera sig fram till ett svar och upptäcka vad man vill lära sig mer om. I facit finns en kort förklaring och en källhänvisning som gör det lätt att läsa vidare.</p>
+ </section>
  <section class="feedback" aria-labelledby="feedback-title">
   <div class="feedback-copy"><h2 id="feedback-title">Hjälp oss förbättra proven</h2>
-  <p>Hittat ett oklart fall, ett tveksamt facit eller något som fungerar särskilt bra? Ange provets namn och det fasta frågenumret om det visas. Annars räcker början av frågetexten. Bifoga gärna ett ändringsförslag eller en källänk.</p>
+  <p>Hittat ett oklart fall, ett tveksamt facit eller något som fungerar särskilt bra? Ange provets namn och det fasta numret i ringen om synpunkten gäller en särskild fråga. Bifoga gärna ett ändringsförslag eller en källänk.</p>
   <p class="feedback-note">Skicka inga patientuppgifter.</p></div>
   <div class="feedback-contact"><strong>Markus Lindqvist</strong>
   <a href="mailto:markuslindkvist@yahoo.se?subject=Synpunkt%20p%C3%A5%20GI-onkologiproven&amp;body=Prov%20och%20spr%C3%A5kversion%3A%20%0D%0AFr%C3%A5genummer%20eller%20b%C3%B6rjan%20av%20fr%C3%A5getexten%3A%20%0D%0ASynpunkt%3A%20%0D%0A%C3%84ndringsf%C3%B6rslag%20eller%20k%C3%A4ll%C3%A4nk%20%28frivilligt%29%3A%20%0D%0A" class="feedback-link">markuslindkvist@yahoo.se</a></div>
+  <details class="feedback-forum" id="feedback-forum">
+    <summary>Öppna frågeforumet</summary>
+    <p>Skriv en synpunkt eller svara med ett valfritt namn. <a href="https://gi-onkologiprovens-forum.fairyduck514.chatgpt.site/" target="_blank" rel="noopener">Öppna i eget fönster</a></p>
+    <div id="feedback-frame"></div>
+  </details>
  </section>
 </main>
 <footer class="wrap">
@@ -107,5 +126,20 @@ button:hover{background:#344940}button:focus-visible,.card:focus-visible{outline
 </footer>
 <script src="./bildspel.js?v=3" defer></script>
 <script src="./provval.js" defer></script>
+<script>
+{
+ const details=document.getElementById('feedback-forum');
+ const mount=document.getElementById('feedback-frame');
+ details.addEventListener('toggle',()=>{
+   if(details.open&&!mount.firstChild){
+     const frame=document.createElement('iframe');
+     frame.title='Frågeforum för GI-onkologiproven';
+     frame.src='https://gi-onkologiprovens-forum.fairyduck514.chatgpt.site/';
+     frame.referrerPolicy='no-referrer';
+     mount.append(frame);
+   }
+ });
+}
+</script>
 </body>
 </html>
