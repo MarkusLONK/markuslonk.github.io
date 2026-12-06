@@ -4,7 +4,7 @@
  const sessionKey='gi-profile-v1', pendingKey='gi-save-result-v1';
  const names={
  'prov-sverige':'Sverige · GI-kompendiet och RCC','prov-sverige-rcc':'Sverige · RCC',
- 'prov-norge-nynorsk':'Norge · Nynorsk','prov-norge-bokmal':'Norge · Bokmål','prov-norge-svenska':'Norge · på svenska','prov-usa-nci':'USA · NCI'};
+ 'prov-norge-nynorsk':'Norge · Nynorsk','prov-norge-bokmal':'Norge · Bokmål','prov-norge-svenska':'Norge · på svenska','prov-usa-nci':'USA · NCI','prov-europa-esmo':'Europa · ESMO'};
  const dom=(tag,value,cls)=>{const e=document.createElement(tag);if(value!=null)e.textContent=value;if(cls)e.className=cls;return e};
  const clean=value=>{
   const input=String(value??'');
@@ -133,7 +133,7 @@
  }
  let briefIndex;
  function getStudyIndex(){
-  return briefIndex??=(fetch('./gi-lasindex.json?v=1',{cache:'no-cache'}).then(r=>{
+  return briefIndex??=(fetch('./gi-lasindex.json?v=2',{cache:'no-cache'}).then(r=>{
    if(!r.ok)throw Error('Ämnesregistret kunde inte hämtas.');
    return r.json();
   }).catch(e=>{briefIndex=null;throw e}));

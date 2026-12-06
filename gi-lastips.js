@@ -12,7 +12,7 @@
    systemic:['Systemisk behandling vid avancerad sjukdom','Repetera hur tidigare behandling, sjukdomsutbredning och patientfaktorer påverkar valet av behandlingslinje.'],
    general:['Handläggning och behandlingsval','Gå tillbaka till de avsnitt som hör till frågorna nedan.']
  };
- const region=(e,url)=>e==='prov-usa-nci'?'USA · NCI':e.startsWith('prov-norge-')?'Norge · Helsedirektoratet':url?'Sverige · RCC':'Sverige · GI-kompendiet';
+ const region=(e,url)=>e==='prov-europa-esmo'?'Europa · ESMO':e==='prov-usa-nci'?'USA · NCI':e.startsWith('prov-norge-')?'Norge · Helsedirektoratet':url?'Sverige · RCC':'Sverige · GI-kompendiet';
  function score(data,index,now=Date.now()){
   const areas=new Map();
   let mapped=0, correct=0, misses=0, legacy=0;
