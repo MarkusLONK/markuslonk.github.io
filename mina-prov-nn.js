@@ -127,7 +127,8 @@
  }
  async function bankFor(exam,version){
   if(!names[exam])throw Error('Fann ikkje prøveversjonen.');
-  const file=exam==='prov-europa-esmo'&&version===2?'prov-europa-esmo-nn':exam;
+  const hasNynorskBank=version===2&&['prov-europa-esmo','prov-usa-nci'].includes(exam);
+  const file=hasNynorskBank?exam+'-nn':exam;
   const r=await fetch('./'+file+'.html?granskning=20261206r2',{cache:'no-cache'});if(!r.ok)throw Error('Fekk ikkje henta spørsmåla. Prøv igjen.');
   const t=await r.text(), match=t.match(/^const bank = (.*);$/m);
   if(!match)throw Error('Fekk ikkje lese spørsmåla.');
