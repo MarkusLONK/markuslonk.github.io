@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="nn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kliniske øvingsprøver i GI-onkologi for spesialistar og legar i spesialisering. Øv med kliniske tilfelle, fasit og kjelder frå Sverige, Noreg, USA og Europa.">
+<link rel="canonical" href="https://markuslonk.github.io/nynorsk.html">
+<title>GI-onkologi | Kliniske øvingsprøver</title>
+<style>
+:root{color-scheme:dark;--white:#fffaf4;--gutter:clamp(18px,5vw,76px)}
+*{box-sizing:border-box}body{margin:0;background:#142924;color:var(--white);font:16px/1.55 system-ui,sans-serif;min-height:100svh}
+.scenery{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#1f3029}
+.frame,.frame img,.scenery:after{position:absolute;inset:0;width:100%;height:100%}
+.frame{opacity:0}.frame.active{opacity:1;transition:opacity 1.25s ease}.frame img{object-fit:cover;object-position:var(--wide,48% 50%)}
+.scenery:after{z-index:3;content:"";background:linear-gradient(90deg,#081712c4 0%,#09191363 52%,transparent 100%),linear-gradient(0deg,#091611dd 0%,#0c191442 46%,transparent 72%,#0f18152c 100%)}
+.wrap{width:min(1220px,100% - var(--gutter)*2);margin:auto}
+.heading-label{margin-right:auto}.top{display:flex;justify-content:space-between;align-items:center;min-height:80px;gap:12px}.tag{letter-spacing:.18em;text-transform:uppercase;font-weight:750;font-size:.76rem}
+.preview{color:#f3eee5;background:#14231fbd;border:1px solid #ffffff62;border-radius:100px;padding:.32rem .72rem;font-size:.74rem;white-space:nowrap}
+main{padding-top:clamp(45px,14vh,165px)}p,h1,h2,h3{margin:0}
+h1{font:500 clamp(2.45rem,7.3vw,6.25rem)/1.02 Georgia,serif;letter-spacing:-.055em;overflow-wrap:normal;text-wrap:balance}
+.lede{font-size:clamp(1rem,2vw,1.26rem);max-width:48ch;margin-top:18px;text-shadow:0 2px 12px #07120f}
+.hero h1{text-shadow:0 3px 18px #07120f}
+.select{margin-top:clamp(32px,7vh,78px)}.select h2{font:500 1.48rem Georgia,serif;margin-bottom:5px}.select>p{color:#fff9ed;text-shadow:0 2px 8px #091611}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:13px}
+.card{color:#fffaf2;min-width:0;position:relative;display:flex;flex-direction:column;background:#13261ff2;border:1px solid #fff3d343;border-top:3px solid var(--accent);border-radius:13px;padding:16px 17px;text-decoration:none;min-height:150px;transition:background .2s,border-color .2s}
+.card:hover{background:#233a30;border-right-color:var(--accent);border-bottom-color:var(--accent);border-left-color:var(--accent)}
+.card.green{--accent:#9adfba}.card.red{--accent:#f1a89b}.card.blue{--accent:#aacaef}
+.label{color:var(--accent);font-weight:730;font-size:.82rem}.card h3{font-size:1.1rem;margin:4px 0}.card p:not(.label){color:#e7eae2;font-size:.92rem;padding-right:14px}
+.arrow{position:absolute;right:17px;bottom:16px;width:8px;height:8px;border-right:2px solid var(--accent);border-top:2px solid var(--accent);transform:rotate(45deg)}
+footer{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:25px!important;padding:15px 0 22px;border-top:1px solid #fff4df5e;font-size:.83rem;text-shadow:0 1px 7px #000}
+.credit p+p{margin-top:4px}.control{display:flex;align-items:center;gap:7px;flex-shrink:0}
+button{color:inherit;background:#14231fe8;border:1px solid #ffffff65;border-radius:999px;min-height:44px;min-width:44px;font:inherit;cursor:pointer;padding:0 12px}
+button:hover{background:#344940}button:focus-visible,.card:focus-visible{outline:3px solid #fff;outline-offset:3px}.count{font-variant-numeric:tabular-nums;min-width:4.15ch;text-align:center}.control[hidden]{display:none}
+@media(max-width:730px){.frame img{object-position:var(--mobile,52% 50%)}.scenery:after{background:linear-gradient(180deg,#0c191684 0%,#0a19165c 27%,#0a16157f 52%,#081611db 100%),linear-gradient(90deg,#0a151570,transparent)}.top{min-height:66px}.tag{letter-spacing:.11em;font-size:.68rem}main{padding-top:clamp(78px,16svh,160px)}.select{margin-top:42px}.grid{grid-template-columns:1fr;gap:9px}.card{min-height:0;padding:11px 37px 12px 14px}.card h3{margin:2px 0;font-size:1.03rem}.card p:not(.label){padding:0}.arrow{right:15px;bottom:17px}.lede{max-width:36ch}footer{align-items:flex-start;flex-direction:column-reverse;margin-top:17px!important}.control{gap:6px}}
+@media(max-width:470px){.top{flex-wrap:wrap;gap:5px 10px;padding:11px 0}.heading-label{margin:0}.top .control{margin-left:auto}.tag{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+[hidden]{display:none!important}
+.flags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:800px;margin-top:14px}
+.flag-link{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;min-height:83px;padding:12px 17px;background:#13261ff2;border:1px solid #fef5da66;border-radius:13px;color:inherit;text-decoration:none;font-size:1.13rem;font-weight:750}
+.flag-link:hover,.back:hover{background:#284238}.flag-link:focus-visible,.back:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.flag{display:block;width:54px;height:auto;border-radius:3px;box-shadow:0 0 0 1px #ffffff44}
+.flag-next{width:8px;height:8px;border-top:2px solid #f8f2e4;border-right:2px solid #f8f2e4;transform:rotate(45deg)}
+.back{display:inline-flex;align-items:center;min-height:44px;color:inherit;background:#13261fd7;border:1px solid #ffffff60;border-radius:100px;padding:0 13px;text-decoration:none;font-size:.9rem;margin-bottom:12px}
+.country-title{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.country-title .flag{width:34px}.country-title h2{margin:0}
+.country-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));max-width:790px}
+.country-grid .card{max-width:430px}
+.country-view.is-entering{animation:enter .32s ease both}@keyframes enter{from{opacity:.3;transform:translateX(10px)}to{opacity:1;transform:none}}
+@media(max-width:480px){.flag-link{grid-template-columns:1fr auto;column-gap:8px;row-gap:7px;min-height:80px;padding:9px 13px;font-size:1rem}.flag-link .flag{grid-column:1/-1;width:40px}.country-grid .card{max-width:none}}
+@media(prefers-reduced-motion:reduce){.country-view.is-entering{animation:none}}
+.card.gray{--accent:#d0d4d8;background:#272a2eee}.card.gray:hover{background:#3d4248}.card.turquoise{--accent:#73ecd9;background:#103734ee}.card.turquoise:hover{background:#16514a}
+.page-disclosures{display:flex;flex-direction:column;gap:8px;max-width:520px;margin-top:clamp(18px,3.2vw,32px)}
+.page-disclosure{min-width:0;background:#142721d9;border:1px solid #ffffff55;border-radius:10px}
+.page-disclosure[open]{background:#142721f5}
+.page-disclosure>summary{display:grid;grid-template-columns:minmax(0,1fr) auto 18px;align-items:center;column-gap:12px;min-height:46px;padding:8px 13px;cursor:pointer;list-style:none;border-radius:9px;font-size:.9rem;line-height:1.32}
+.page-disclosure>summary::-webkit-details-marker{display:none}
+.page-disclosure>summary::marker{content:""}
+.page-disclosure>summary:hover{background:#ffffff14}
+.page-disclosure>summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.panel-label{font-weight:650;color:#f5fbf7}
+.panel-teaser{font-size:.82rem;color:#d5e2d9}
+.panel-mark{position:relative;width:14px;height:14px;justify-self:end;color:#e5f1e9}
+.panel-mark::before,.panel-mark::after{content:"";position:absolute;inset:6px 1px auto;height:1.5px;border-radius:1px;background:currentColor}
+.panel-mark::after{transform:rotate(90deg)}
+.page-disclosure[open]>summary .panel-mark::after{display:none}
+.panel-content{padding:10px 13px 14px;border-top:1px solid #ffffff31;font-size:.91rem}
+.about-exams p,.feedback p{color:#e6f0e9}
+.about-exams p+p{margin-top:.65em}
+.feedback{display:flex;flex-wrap:wrap;align-items:flex-start;gap:9px 18px}
+.feedback-copy{flex:1 1 100%;min-width:0}
+.feedback .feedback-note{font-size:.84rem;margin-top:7px;color:#d4e0d8}
+.feedback-contact{display:flex;flex-direction:column;min-width:0}
+.feedback-link{display:inline-flex;align-items:center;min-height:44px;color:#c3ead8;text-underline-offset:3px;overflow-wrap:anywhere;min-width:0}
+.feedback-link:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:470px){.page-disclosure>summary{grid-template-columns:minmax(0,1fr) 18px;gap:2px 10px}.panel-teaser{grid-column:1;grid-row:2}.panel-mark{grid-column:2;grid-row:1 / 3}}
+.feedback-forum{flex:1 0 100%;width:100%;border-top:1px solid #ffffff43;padding-top:14px}
+.feedback-forum summary{width:fit-content;cursor:pointer;display:list-item;border:1px solid #96cbb7;background:#25463c;color:#f3fff9;padding:10px 15px;border-radius:8px;min-height:44px;font-weight:700}
+.feedback-forum summary:hover{background:#31594b}.feedback-forum summary:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.feedback-forum p{margin:8px 0;color:#e1efe7}.feedback-forum a{color:#c3ead8}
+.feedback-forum iframe{width:100%;height:clamp(515px,76vh,850px);display:block;border:1px solid #ffffff36;border-radius:10px;background:#142923}
+
+.mine-disclosure{margin-top:14px}
+.mine-disclosure .mine-home{display:flex;justify-content:space-between;max-width:none;margin:0;padding:0;border:0;background:none}
+.mine-disclosure .mine-home p{flex:1 1 18em;max-width:62ch}
+.mine-disclosure .mine-home a{flex:0 0 auto}
+
+/* Three staggered cards: left, right, left on desktop and mobile. */
+.hero,.country-view[data-view="start"]{text-align:center}
+.hero .lede,.country-view[data-view="start"] .flags{margin-inline:auto}
+.flag-link{text-align:left}
+.page-disclosures.sketch-layout{width:100%;max-width:none;gap:clamp(12px,2vw,21px);margin-top:clamp(20px,3.5vw,36px);align-items:flex-start}
+.sketch-layout .page-disclosure{width:min(100%,clamp(14.5rem,27%,18rem));border-radius:8px;transition:width .24s ease;overflow-wrap:anywhere}
+.sketch-layout .about-disclosure{align-self:flex-end}
+.sketch-layout .mine-disclosure{margin-top:0}
+.sketch-layout .page-disclosure[open]{width:100%}
+.sketch-layout .page-disclosure>summary{grid-template-columns:minmax(0,1fr) 18px;gap:2px 10px;padding:10px 13px;min-height:58px;border-radius:7px}
+.sketch-layout .panel-teaser{grid-column:1;grid-row:2}
+.sketch-layout .panel-mark{grid-column:2;grid-row:1 / 3}
+@media(min-width:850px){
+ .sketch-layout .page-disclosure[open] .panel-content{padding:15px 17px 18px}
+ .sketch-layout .page-disclosure[open] .about-exams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,38px)}
+ .sketch-layout .page-disclosure[open] .about-exams p+p{margin-top:0}
+ .feedback-copy{flex:1 1 min(55%,450px)}
+ .feedback-contact{flex:0 1 35%;align-self:flex-start}
+ .country-grid,.country-grid .card{max-width:none}
+}
+@media(max-width:600px){
+ .hero h1{font-size:clamp(2rem,8.1vw,2.8rem);overflow-wrap:anywhere}
+ .sketch-layout .page-disclosure{width:min(100%,max(14.5rem,63%))}
+ .sketch-layout .page-disclosure[open]{width:100%}
+ .sketch-layout .page-disclosure:not([open])>summary{grid-template-columns:minmax(0,1fr) 14px;column-gap:6px;padding-inline:9px}
+ .sketch-layout .mine-home a{width:100%}
+}
+.music-toggle{white-space:nowrap;font-size:.85rem;padding-inline:10px}
+.music-toggle[aria-pressed="true"]{background:#344940}
+.music-toggle[hidden]{display:none}
+.music-credit a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.card.nci{border-left:5px solid #e4b862}
+@media(max-width:560px){.flags{gap:8px}.flag-link{grid-template-columns:1fr auto;column-gap:7px;row-gap:6px;min-height:80px;padding:9px;font-size:.95rem}.flag-link .flag{grid-column:1/-1;width:40px}}
+@media(max-width:350px){.flag-link .flag-next{display:none}}
+.music-controls{display:inline-flex;align-items:center;gap:8px}
+.music-volume{display:inline-flex;align-items:center;gap:6px;padding:0 8px;min-height:44px;border-radius:999px;background:#14231fe8;font-size:.78rem}
+.music-volume input{width:68px;min-height:36px;accent-color:#a9dfcb}
+@media(max-width:600px){.top{flex-wrap:wrap;gap:5px 8px;padding-block:9px}.top .control{margin-left:auto}.tag{width:100%}.heading-label{display:none}.music-controls{flex-wrap:wrap}}
+.hero .hero-subtitle{font-size:clamp(1.04rem,2.2vw,1.35rem);font-weight:650;max-width:42ch;margin-top:clamp(12px,2.2vh,20px)}
+.hero .hero-intro{font-size:clamp(.96rem,1.65vw,1.12rem);max-width:46ch;margin-top:.58rem;text-wrap:pretty}
+.card.esmo{border-left:5px solid #d9b5f0}@media(max-width:600px){.flags{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+<link rel="stylesheet" href="./mina-prov.css">
+<link rel="alternate" hreflang="sv" href="https://markuslonk.github.io/">
+<link rel="alternate" hreflang="nn" href="https://markuslonk.github.io/nynorsk.html">
+<style>
+[hidden]{display:none!important}
+.locale-switch{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:4px 11px;text-decoration:none;color:inherit;font-weight:650;font-size:.85rem;border:1px solid #fff9;border-radius:999px;background:#14231fe8;white-space:nowrap}
+.locale-switch:hover{background:#234e40}
+.locale-gate{margin-top:0;max-width:680px;padding:clamp(20px,5vw,36px);background:#10241ee8;border:1px solid #fff5;border-radius:18px}
+.locale-gate h2{font-size:clamp(1.42rem,4vw,2rem);text-wrap:balance}
+.locale-gate .flags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.locale-gate .flag-link{width:100%;max-width:none;min-height:74px}
+.locale-gate .flag-link .flag{width:clamp(32px,8vw,52px)}
+.locale-gate .lede{margin-top:8px}
+.locale-gate .portal-title{font:500 clamp(31px,7vw,55px)/1.07 Georgia,serif;margin:0 0 .45rem}
+@media(max-width:600px){.locale-gate{padding:18px}.locale-gate .flag-link{min-height:70px}.locale-switch{font-size:.77rem;padding-inline:.66rem}}
+</style>
+</head>
+<body>
+<div class="scenery" aria-hidden="true">
+  <picture class="frame active" style="--wide:62% 55%;--mobile:62% 50%">
+    <source media="(max-width:730px)" srcset="./bilder/mobil/21.webp"><img src="./bilder/stor/21.webp" alt="" fetchpriority="high">
+  </picture>
+  <picture class="frame"><source media="(max-width:730px)"><img alt=""></picture>
+</div>
+<header class="top wrap"><span class="tag">Kliniske øvingsprøver</span><span class="heading-label" aria-hidden="true"></span><a class="locale-switch" href="./index.html#sprak">Byt språk</a><span class="music-controls" id="music-controls" role="group" aria-label="Bakgrunnsmusikk" hidden><button id="music-toggle" class="music-toggle" aria-label="Bakgrunnsmusikk" aria-pressed="false" type="button">♫ Musikk av</button><label id="music-volume-label" class="music-volume" hidden><span>Volum</span><input id="music-volume" type="range" min="0" max="100" step="5" value="70"></label></span><audio id="background-music" preload="none" loop hidden data-src="./nordiska-toner.mp3?v=2"></audio><div class="control" role="group" aria-label="Bakgrunnsbilete" hidden><button id="pause" type="button">Set på pause</button><button id="prev" type="button" aria-label="Førre bilete">←</button><span class="count" aria-label="Bilete 1 av 28">1/28</span><button id="next" type="button" aria-label="Neste bilete">→</button></div></header>
+<main class="wrap">
+ <div class="hero"><h1>GI-onkologi</h1><p class="lede hero-subtitle">Kliniske øvingsprøver for spesialistar og legar i spesialisering i onkologi</p><p class="lede hero-intro">Prøv deg på kliniske avgjerder, finn ut kva du vil fordjupe deg i, og les vidare i kjeldene.</p></div>
+ <section class="select country-view" data-view="start" aria-labelledby="valj">
+ <h2 id="valj" tabindex="-1">Vel kjeldeområde</h2>
+ <nav class="flags" aria-label="Vel kjeldeområde">
+  <a class="flag-link" href="#sverige"><svg class="flag" viewBox="0 0 16 10" aria-hidden="true" focusable="false"><path fill="#006aa7" d="M0 0h16v10H0z"/><path fill="#fecc00" d="M5 0h2v10H5zM0 4h16v2H0z"/></svg><span>Sverige</span><span class="flag-next" aria-hidden="true"></span></a>
+  <a class="flag-link" href="#norge"><svg class="flag" viewBox="0 0 22 16" aria-hidden="true" focusable="false"><path fill="#ba0c2f" d="M0 0h22v16H0z"/><path fill="#fff" d="M6 0h4v16H6zM0 6h22v4H0z"/><path fill="#00205b" d="M7 0h2v16H7zM0 7h22v2H0z"/></svg><span>Noreg</span><span class="flag-next" aria-hidden="true"></span></a>
+  <a class="flag-link" href="#usa"><svg class="flag" viewBox="0 0 19 10" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h19v10H0z"/><path stroke="#b31942" stroke-width=".7692" d="M0 .385h19M0 1.923h19M0 3.462h19M0 5h19M0 6.538h19M0 8.077h19M0 9.615h19"/><path fill="#0a3161" d="M0 0h7.6v5.385H0z"/><path fill="none" stroke="#fff" stroke-width=".55" stroke-linecap="round" stroke-dasharray=".01 1.15" d="M.9 .85h6M1.45 1.77h5M.9 2.69h6M1.45 3.61h5M.9 4.53h6"/></svg><span>USA</span><span class="flag-next" aria-hidden="true"></span></a>
+  <a class="flag-link" href="#europa"><svg class="flag" viewBox="0 0 48 32" aria-hidden="true" focusable="false"><rect width="48" height="32" fill="#003399"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(0 24 16) rotate(0 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(30 24 16) rotate(-30 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(60 24 16) rotate(-60 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(90 24 16) rotate(-90 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(120 24 16) rotate(-120 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(150 24 16) rotate(-150 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(180 24 16) rotate(-180 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(210 24 16) rotate(-210 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(240 24 16) rotate(-240 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(270 24 16) rotate(-270 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(300 24 16) rotate(-300 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(330 24 16) rotate(-330 24 5.33)"/></svg><span>Europa</span><span class="flag-next" aria-hidden="true"></span></a>
+ </nav>
+</section>
+<section class="select country-view" data-view="sverige" aria-labelledby="sverige-titel" hidden>
+  <a class="back" href="#start">← Tilbake til kjeldevalet</a>
+  <div class="country-title"><svg class="flag" viewBox="0 0 16 10" aria-hidden="true" focusable="false"><path fill="#006aa7" d="M0 0h16v10H0z"/><path fill="#fecc00" d="M5 0h2v10H5zM0 4h16v2H0z"/></svg><h2 id="sverige-titel" tabindex="-1">Prøver på svensk</h2></div>
+  <p>Vel ei prøve basert på svenske retningslinjer, eller gå til prøva om norske retningslinjer på svensk.</p>
+  <div class="grid country-grid"><a class="card turquoise" href="./prov-sverige-rcc.html"><p class="label">Svensk · 700 spørsmål</p><h3>Nasjonale svenske retningslinjer (RCC)</h3><p>Sjølvstendig øvingsprøve basert berre på dei nasjonale retningslinjene frå RCC.</p><span class="arrow" aria-hidden="true"></span></a>
+<a class="card green" href="./prov-sverige.html"><p class="label">Svensk · 700 spørsmål</p><h3>GI-kompendiet og RCC</h3><p>Byggjer på GI-kompendiet frå SAGIO (3. mars 2026) og supplerande spørsmål frå RCC. Kjelde står i kvar fasit.</p><span class="arrow" aria-hidden="true"></span></a>
+<a class="card blue" href="./prov-norge-svenska.html"><p class="label">Svensk · 700 spørsmål · Snarveg</p><h3>Norske retningslinjer – prøve på svensk</h3><p>Same prøve som under norsk flagg. Byggjer på dei norske handlingsprogramma frå Helsedirektoratet.</p><span class="arrow" aria-hidden="true"></span></a></div>
+ </section>
+<section class="select country-view" data-view="norge" aria-labelledby="norge-titel" hidden>
+  <a class="back" href="#start">← Tilbake til kjeldevalet</a>
+  <div class="country-title"><svg class="flag" viewBox="0 0 22 16" aria-hidden="true" focusable="false"><path fill="#ba0c2f" d="M0 0h22v16H0z"/><path fill="#fff" d="M6 0h4v16H6zM0 6h22v4H0z"/><path fill="#00205b" d="M7 0h2v16H7zM0 7h22v2H0z"/></svg><h2 id="norge-titel" tabindex="-1">Norske retningslinjer</h2></div>
+  <p>Vel mellom tre språkversjonar av den same prøva.</p>
+  <div class="grid country-grid"><a class="card red" href="./prov-norge-nynorsk.html" lang="nn"><p class="label">Nynorsk · 700 spørsmål</p><h3>Prøve på nynorsk</h3><p>Byggjer på handlingsprogramma frå Helsedirektoratet.</p><span class="arrow" aria-hidden="true"></span></a>
+<a class="card gray" href="./prov-norge-bokmal.html"><p class="label">Bokmål · 700 spørsmål</p><h3>Prøve på bokmål</h3><p>Byggjer på handlingsprogramma frå Helsedirektoratet.</p><span class="arrow" aria-hidden="true"></span></a>
+<a class="card blue" href="./prov-norge-svenska.html"><p class="label">Svensk · 700 spørsmål</p><h3>Norske retningslinjer – prøve på svensk</h3><p>Byggjer på handlingsprogramma frå Helsedirektoratet.</p><span class="arrow" aria-hidden="true"></span></a></div>
+ </section>
+<section class="select country-view" data-view="usa" aria-labelledby="usa-titel" hidden>
+  <a class="back" href="#start">← Tilbake til kjeldevalet</a>
+  <div class="country-title"><svg class="flag" viewBox="0 0 19 10" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h19v10H0z"/><path stroke="#b31942" stroke-width=".7692" d="M0 .385h19M0 1.923h19M0 3.462h19M0 5h19M0 6.538h19M0 8.077h19M0 9.615h19"/><path fill="#0a3161" d="M0 0h7.6v5.385H0z"/><path fill="none" stroke="#fff" stroke-width=".55" stroke-linecap="round" stroke-dasharray=".01 1.15" d="M.9 .85h6M1.45 1.77h5M.9 2.69h6M1.45 3.61h5M.9 4.53h6"/></svg><h2 id="usa-titel" tabindex="-1">USA</h2></div>
+  <div class="grid country-grid"><a class="card nci" href="./prov-usa-nci.html"><p class="label">Svensk · 350 spørsmål</p><h3>GI-onkologi · NCI</h3><p>Sjølvstendig øvingsprøve med kjelder frå NCI PDQ, FDA og dei oppførte originalstudiane.</p><span class="arrow" aria-hidden="true"></span></a></div>
+</section>
+ <section class="select country-view" data-view="europa" aria-labelledby="europa-titel" hidden>
+  <a class="back" href="#start">← Tilbake til startsida</a>
+  <div class="country-title"><svg class="flag" viewBox="0 0 48 32" aria-hidden="true" focusable="false"><rect width="48" height="32" fill="#003399"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(0 24 16) rotate(0 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(30 24 16) rotate(-30 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(60 24 16) rotate(-60 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(90 24 16) rotate(-90 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(120 24 16) rotate(-120 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(150 24 16) rotate(-150 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(180 24 16) rotate(-180 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(210 24 16) rotate(-210 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(240 24 16) rotate(-240 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(270 24 16) rotate(-270 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(300 24 16) rotate(-300 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(330 24 16) rotate(-330 24 5.33)"/></svg><h2 id="europa-titel" tabindex="-1">Europa · ESMO</h2></div>
+  <p>Dei same ESMO-spørsmåla på svensk og nynorsk. Vel språk.</p>
+  <div class="grid country-grid"><a class="card esmo" href="./prov-europa-esmo.html"><p class="label">Svensk · 350 spørsmål</p><h3>GI-onkologi · ESMO</h3><p>Sjølvstendig øvingsprøve i seks diagnoseområde, med lenkjer til kjeldene.</p><span class="arrow" aria-hidden="true"></span></a>
+<a class="card esmo" href="./prov-europa-esmo-nn.html" lang="nn"><p class="label">Nynorsk · 350 spørsmål</p><h3>GI-onkologi · ESMO</h3><p>Sjølvstendig øvingsprøve i seks diagnoseområde, med lenkjer til kjeldene.</p><span class="arrow" aria-hidden="true"></span></a></div>
+ </section>
+ <noscript><p>Opne prøvene direkte:</p><ul>
+  <li><a href="./prov-sverige-rcc.html">Nasjonale svenske retningslinjer (RCC)</a></li>
+  <li><a href="./prov-sverige.html">GI-kompendiet og RCC</a></li>
+  <li><a href="./prov-norge-svenska.html">Norske retningslinjer på svensk</a></li>
+  <li><a href="./prov-norge-nynorsk.html">Norske retningslinjer på nynorsk</a></li>
+  <li><a href="./prov-norge-bokmal.html">Norske retningslinjer på bokmål</a></li>
+  <li><a href="./prov-usa-nci.html">GI-onkologi · NCI (USA)</a></li>
+ <li><a href="./prov-europa-esmo.html">GI-onkologi · ESMO (svensk)</a></li>
+ <li><a href="./prov-europa-esmo-nn.html" lang="nn">GI-onkologi · ESMO (nynorsk)</a></li></ul></noscript>
+ <div class="page-disclosures sketch-layout" role="group" aria-label="Mine prøver, informasjon og kontakt">
+ <details name="startsida-panel" class="page-disclosure mine-disclosure">
+  <summary><span class="panel-label">Mine prøver</span><span class="panel-teaser">Historikk og repetisjon</span><span class="panel-mark" aria-hidden="true"></span></summary>
+  <div class="panel-content">
+   <div class="mine-home"><p>Frivillig profil med prøvehistorikk, repetisjonsark og personlege lesetips frå alle prøvene. Du kan ta prøvene utan å logge inn.</p><a class="mine-button mine-primary" href="./mina-prov-nn.html">Opne Mine prøver</a></div>
+  </div>
+ </details>
+  <details name="startsida-panel" class="page-disclosure about-disclosure">
+   <summary><span class="panel-label">Om sida og prøvene</span><span class="panel-teaser">Føremål og opplegg</span><span class="panel-mark" aria-hidden="true"></span></summary>
+   <div class="panel-content about-exams">
+  <p>Eg heiter Markus Lindqvist og arbeider som klinisk onkolog (Senior Medical Consultant). Eg har svensk spesialistgodkjenning i onkologi frå Socialstyrelsen og har laga prøvene for spesialistar og legar i spesialisering som vil fordjupe seg i GI-onkologi.</p>
+  <p>Målet er ikkje berre å svare rett, men å resonnere seg fram til eit svar og oppdage kva ein vil lære meir om. Fasiten har ei kort forklaring og ei kjeldetilvising som gjer det lett å lese vidare.</p>
+   </div>
+  </details>
+  <details name="startsida-panel" class="page-disclosure feedback-disclosure">
+   <summary><span class="panel-label">Hjelp oss å betre prøvene</span><span class="panel-teaser">Kontakt og spørjeforum</span><span class="panel-mark" aria-hidden="true"></span></summary>
+   <div class="panel-content feedback">
+   <div class="feedback-copy">
+  <p>Har du funne eit uklart tilfelle, ein tvilsam fasit eller noko som fungerer særleg godt? Oppgi namnet på prøva og det faste nummeret i ringen dersom innspelet gjeld eit bestemt spørsmål. Legg gjerne ved eit endringsforslag eller ei kjeldelenkje.</p>
+  <p class="feedback-note">Ikkje send pasientopplysningar.</p></div>
+  <div class="feedback-contact"><strong>Markus Lindqvist</strong>
+  <a href="mailto:markuslindkvist@yahoo.se?subject=Innspel%20om%20GI-onkologi&amp;body=Pr%C3%B8ve%20og%20spr%C3%A5kversjon%3A%20%0D%0ASp%C3%B8rsm%C3%A5lsnummer%20eller%20byrjinga%20p%C3%A5%20teksten%3A%20%0D%0AInnspel%3A%20%0D%0AEndringsforslag%20eller%20kjeldelenkje%20%28frivillig%29%3A%20%0D%0A" class="feedback-link">markuslindkvist@yahoo.se</a></div>
+  <details class="feedback-forum" id="feedback-forum">
+    <summary>Opne spørjeforumet</summary>
+    <p>Skriv eit innspel eller svar med eit namn du vel sjølv. Sjølve forumet er på svensk. <a href="https://gi-onkologiprovens-forum.fairyduck514.chatgpt.site/" target="_blank" rel="noopener">Opne i eige vindauge</a></p>
+    <div id="feedback-frame"></div>
+  </details>
+   </div>
+  </details>
+ </div>
+</main>
+<footer class="wrap">
+ <div class="credit"><p><strong>Av onkolog Markus Lindqvist.</strong> Sjølvstendig opplæringsmateriell, ikkje ei offisiell spesialistprøve eller eit beslutningsstøtteverktøy for enkeltpasientar.</p><p><strong>Biletkjelde: Bilder från Norden.</strong> Markus Lindqvist, Gabriel Ronge Lindqvist og Johannes Ronge Lindqvist.</p><p class="music-credit"><strong>Musikk:</strong> <a href="https://commons.wikimedia.org/wiki/File:Brudmarsch_fr%C3%A5n_Oviken_-_SMV_-_SVA_BB_5338_01.wav">Brudmarsch från Oviken</a>. Statens musikverk / Svenskt visarkiv, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.sv">CC0</a>. Tilpassa lydnivå og mjuke overgangar.</p></div>
+ 
+</footer>
+<script src="./gi-musik.js?v=2" defer></script>
+<script src="./bildspel-nn.js?v=1" defer></script>
+<script>
+(() => {
+ const lang = document.documentElement.lang;
+ const views = new Map(Array.from(document.querySelectorAll('[data-view]')).map(v=>[v.dataset.view,v]));
+ const key = 'gi-portal-language';
+ let previous=null;
+ function render(event){
+  const curr=new URL(location.href);
+  const requested = curr.hash.slice(1);
+  const forced = curr.searchParams.get('lang')==='sv';
+  const gate=lang==='sv' && (!requested || requested==='sprak');
+  if(lang==='sv' && !gate && !forced && previous===null){
+   let preference=null;
+   try{preference=sessionStorage.getItem(key);}catch{}
+   if(preference==='nn' && views.has(requested)){
+    location.replace('./nynorsk.html#'+requested);
+    return;
+   }
+  }
+  if(!gate)try{sessionStorage.setItem(key,lang);}catch{}
+  const active = gate ? views.get('sprak') : (views.get(requested)||views.get('start'));
+  for(const panel of views.values()){
+   panel.hidden=panel!==active;
+   panel.classList.toggle('is-entering',!!event && panel===active);
+  }
+  document.querySelectorAll('[data-portal-ui]').forEach(x=>x.hidden=gate);
+  if(event&&previous!==active){active?.querySelector('h2')?.focus({preventScroll:true});window.scrollTo(0,0);}
+  previous=active;
+ }
+ window.addEventListener('hashchange',render);
+ render();
+})();
+</script>
+<script>
+{
+ const details=document.getElementById('feedback-forum');
+ const mount=document.getElementById('feedback-frame');
+ details.addEventListener('toggle',()=>{
+   if(details.open&&!mount.firstChild){
+     const frame=document.createElement('iframe');
+     frame.title='Spørjeforum for GI-onkologi';
+     frame.src='https://gi-onkologiprovens-forum.fairyduck514.chatgpt.site/';
+     frame.referrerPolicy='no-referrer';
+     mount.append(frame);
+   }
+ });
+}
+</script>
+</body>
+</html>

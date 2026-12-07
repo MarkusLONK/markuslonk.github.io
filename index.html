@@ -126,6 +126,21 @@ button:hover{background:#344940}button:focus-visible,.card:focus-visible{outline
 .hero .hero-intro{font-size:clamp(.96rem,1.65vw,1.12rem);max-width:46ch;margin-top:.58rem;text-wrap:pretty}
 .card.esmo{border-left:5px solid #d9b5f0}@media(max-width:600px){.flags{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
 <link rel="stylesheet" href="./mina-prov.css">
+<link rel="alternate" hreflang="sv" href="https://markuslonk.github.io/">
+<link rel="alternate" hreflang="nn" href="https://markuslonk.github.io/nynorsk.html">
+<style>
+[hidden]{display:none!important}
+.locale-switch{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:4px 11px;text-decoration:none;color:inherit;font-weight:650;font-size:.85rem;border:1px solid #fff9;border-radius:999px;background:#14231fe8;white-space:nowrap}
+.locale-switch:hover{background:#234e40}
+.locale-gate{margin-top:0;max-width:680px;padding:clamp(20px,5vw,36px);background:#10241ee8;border:1px solid #fff5;border-radius:18px}
+.locale-gate h2{font-size:clamp(1.42rem,4vw,2rem);text-wrap:balance}
+.locale-gate .flags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.locale-gate .flag-link{width:100%;max-width:none;min-height:74px}
+.locale-gate .flag-link .flag{width:clamp(32px,8vw,52px)}
+.locale-gate .lede{margin-top:8px}
+.locale-gate .portal-title{font:500 clamp(31px,7vw,55px)/1.07 Georgia,serif;margin:0 0 .45rem}
+@media(max-width:600px){.locale-gate{padding:18px}.locale-gate .flag-link{min-height:70px}.locale-switch{font-size:.77rem;padding-inline:.66rem}}
+</style>
 </head>
 <body>
 <div class="scenery" aria-hidden="true">
@@ -134,12 +149,20 @@ button:hover{background:#344940}button:focus-visible,.card:focus-visible{outline
   </picture>
   <picture class="frame"><source media="(max-width:730px)"><img alt=""></picture>
 </div>
-<header class="top wrap"><span class="tag">Kliniska övningsprov</span><span class="heading-label" aria-hidden="true"></span><span class="music-controls" id="music-controls" role="group" aria-label="Bakgrundsmusik" hidden><button id="music-toggle" class="music-toggle" aria-label="Bakgrundsmusik" aria-pressed="false" type="button">♫ Musik av</button><label id="music-volume-label" class="music-volume" hidden><span>Volym</span><input id="music-volume" type="range" min="0" max="100" step="5" value="70"></label></span><audio id="background-music" preload="none" loop hidden data-src="./nordiska-toner.mp3?v=2"></audio><div class="control" role="group" aria-label="Bakgrundsbilder" hidden><button id="pause" type="button">Pausa</button><button id="prev" type="button" aria-label="Föregående bild">←</button><span class="count" aria-label="Bild 1 av 28">1/28</span><button id="next" type="button" aria-label="Nästa bild">→</button></div></header>
+<header class="top wrap" data-portal-ui hidden><span class="tag">Kliniska övningsprov</span><span class="heading-label" aria-hidden="true"></span><a class="locale-switch" href="#sprak">Byt språk</a><span class="music-controls" id="music-controls" role="group" aria-label="Bakgrundsmusik" hidden><button id="music-toggle" class="music-toggle" aria-label="Bakgrundsmusik" aria-pressed="false" type="button">♫ Musik av</button><label id="music-volume-label" class="music-volume" hidden><span>Volym</span><input id="music-volume" type="range" min="0" max="100" step="5" value="70"></label></span><audio id="background-music" preload="none" loop hidden data-src="./nordiska-toner.mp3?v=2"></audio><div class="control" role="group" aria-label="Bakgrundsbilder" hidden><button id="pause" type="button">Pausa</button><button id="prev" type="button" aria-label="Föregående bild">←</button><span class="count" aria-label="Bild 1 av 28">1/28</span><button id="next" type="button" aria-label="Nästa bild">→</button></div></header>
 <main class="wrap">
- <div class="hero"><h1>GI-onkologi</h1><p class="lede hero-subtitle">Kliniska övningsprov för specialister och blivande onkologer</p><p class="lede hero-intro">Pröva dina kliniska beslut, upptäck vad du vill fördjupa och läs vidare i källorna.</p></div>
- <section class="select country-view" data-view="start" aria-labelledby="valj">
- <h2 id="valj" tabindex="-1">Välj land</h2>
- <nav class="flags" aria-label="Välj land">
+ <section id="sprakval" class="select locale-gate" data-view="sprak" aria-labelledby="sprak-rubrik">
+<h1 class="portal-title">GI-onkologi</h1>
+<h2 id="sprak-rubrik" tabindex="-1"><span lang="sv">Välj språk</span> / <span lang="nn">Vel språk</span></h2>
+<nav class="flags" aria-labelledby="sprak-rubrik">
+<a class="flag-link" href="./index.html?lang=sv#start" lang="sv"><svg class="flag" viewBox="0 0 16 10" aria-hidden="true" focusable="false"><path fill="#006aa7" d="M0 0h16v10H0z"/><path fill="#fecc00" d="M5 0h2v10H5zM0 4h16v2H0z"/></svg><span>Svenska</span><span class="flag-next" aria-hidden="true"></span></a>
+<a class="flag-link" href="./nynorsk.html#start" lang="nn"><svg class="flag" viewBox="0 0 22 16" aria-hidden="true" focusable="false"><path fill="#ba0c2f" d="M0 0h22v16H0z"/><path fill="#fff" d="M6 0h4v16H6zM0 6h22v4H0z"/><path fill="#00205b" d="M7 0h2v16H7zM0 7h22v2H0z"/></svg><span>Nynorsk</span><span class="flag-next" aria-hidden="true"></span></a>
+</nav>
+</section>
+ <div class="hero" data-portal-ui hidden><h1>GI-onkologi</h1><p class="lede hero-subtitle">Kliniska övningsprov för specialister och blivande onkologer</p><p class="lede hero-intro">Pröva dina kliniska beslut, upptäck vad du vill fördjupa och läs vidare i källorna.</p></div>
+ <section class="select country-view" data-view="start" aria-labelledby="valj" hidden>
+ <h2 id="valj" tabindex="-1">Välj riktlinjer</h2>
+ <nav class="flags" aria-label="Välj riktlinjer">
   <a class="flag-link" href="#sverige"><svg class="flag" viewBox="0 0 16 10" aria-hidden="true" focusable="false"><path fill="#006aa7" d="M0 0h16v10H0z"/><path fill="#fecc00" d="M5 0h2v10H5zM0 4h16v2H0z"/></svg><span>Sverige</span><span class="flag-next" aria-hidden="true"></span></a>
   <a class="flag-link" href="#norge"><svg class="flag" viewBox="0 0 22 16" aria-hidden="true" focusable="false"><path fill="#ba0c2f" d="M0 0h22v16H0z"/><path fill="#fff" d="M6 0h4v16H6zM0 6h22v4H0z"/><path fill="#00205b" d="M7 0h2v16H7zM0 7h22v2H0z"/></svg><span>Norge</span><span class="flag-next" aria-hidden="true"></span></a>
   <a class="flag-link" href="#usa"><svg class="flag" viewBox="0 0 19 10" aria-hidden="true" focusable="false"><path fill="#fff" d="M0 0h19v10H0z"/><path stroke="#b31942" stroke-width=".7692" d="M0 .385h19M0 1.923h19M0 3.462h19M0 5h19M0 6.538h19M0 8.077h19M0 9.615h19"/><path fill="#0a3161" d="M0 0h7.6v5.385H0z"/><path fill="none" stroke="#fff" stroke-width=".55" stroke-linecap="round" stroke-dasharray=".01 1.15" d="M.9 .85h6M1.45 1.77h5M.9 2.69h6M1.45 3.61h5M.9 4.53h6"/></svg><span>USA</span><span class="flag-next" aria-hidden="true"></span></a>
@@ -148,10 +171,11 @@ button:hover{background:#344940}button:focus-visible,.card:focus-visible{outline
 </section>
 <section class="select country-view" data-view="sverige" aria-labelledby="sverige-titel" hidden lang="sv">
   <a class="back" href="#start">← Tillbaka till landvalet</a>
-  <div class="country-title"><svg class="flag" viewBox="0 0 16 10" aria-hidden="true" focusable="false"><path fill="#006aa7" d="M0 0h16v10H0z"/><path fill="#fecc00" d="M5 0h2v10H5zM0 4h16v2H0z"/></svg><h2 id="sverige-titel" tabindex="-1">Svenska riktlinjer</h2></div>
-  <p>Välj vilket kunskapsunderlag du vill öva på.</p>
+  <div class="country-title"><svg class="flag" viewBox="0 0 16 10" aria-hidden="true" focusable="false"><path fill="#006aa7" d="M0 0h16v10H0z"/><path fill="#fecc00" d="M5 0h2v10H5zM0 4h16v2H0z"/></svg><h2 id="sverige-titel" tabindex="-1">Prov på svenska</h2></div>
+  <p>Välj ett prov baserat på svenska riktlinjer, eller gå till provet om norska riktlinjer på svenska.</p>
   <div class="grid country-grid"><a class="card turquoise" href="./prov-sverige-rcc.html"><p class="label">Svenska · 700 frågor</p><h3>Nationella vårdprogram (RCC)</h3><p>Fristående övningsprov baserat enbart på RCC:s nationella vårdprogram.</p><span class="arrow" aria-hidden="true"></span></a>
-<a class="card green" href="./prov-sverige.html"><p class="label">Svenska · 700 frågor</p><h3>GI-kompendiet och RCC</h3><p>Bygger på GI-kompendiet från SAGIO (3 mars 2026) och kompletterande RCC-frågor. Källan anges i varje facit.</p><span class="arrow" aria-hidden="true"></span></a></div>
+<a class="card green" href="./prov-sverige.html"><p class="label">Svenska · 700 frågor</p><h3>GI-kompendiet och RCC</h3><p>Bygger på GI-kompendiet från SAGIO (3 mars 2026) och kompletterande RCC-frågor. Källan anges i varje facit.</p><span class="arrow" aria-hidden="true"></span></a>
+<a class="card blue" href="./prov-norge-svenska.html"><p class="label">Svenska · 700 frågor · Genväg</p><h3>Norska riktlinjer – prov på svenska</h3><p>Samma prov som under norsk flagg. Bygger på norska handlingsprogram från Helsedirektoratet.</p><span class="arrow" aria-hidden="true"></span></a></div>
  </section>
 <section class="select country-view" data-view="norge" aria-labelledby="norge-titel" hidden>
   <a class="back" href="#start">← Tillbaka till landvalet</a>
@@ -159,7 +183,7 @@ button:hover{background:#344940}button:focus-visible,.card:focus-visible{outline
   <p>Välj mellan tre språkversioner av samma prov.</p>
   <div class="grid country-grid"><a class="card red" href="./prov-norge-nynorsk.html" lang="nn"><p class="label">Nynorsk · 700 spørsmål</p><h3>Prøve på nynorsk</h3><p>Byggjer på handlingsprogramma frå Helsedirektoratet.</p><span class="arrow" aria-hidden="true"></span></a>
 <a class="card gray" href="./prov-norge-bokmal.html" lang="nb"><p class="label">Bokmål · 700 spørsmål</p><h3>Prøve på bokmål</h3><p>Bygger på handlingsprogrammene fra Helsedirektoratet.</p><span class="arrow" aria-hidden="true"></span></a>
-<a class="card blue" href="./prov-norge-svenska.html"><p class="label">Svenska · 700 frågor</p><h3>GI-kompendiet och RCC</h3><p>Bygger på handlingsprogrammen från Helsedirektoratet.</p><span class="arrow" aria-hidden="true"></span></a></div>
+<a class="card blue" href="./prov-norge-svenska.html"><p class="label">Svenska · 700 frågor</p><h3>Norska riktlinjer – prov på svenska</h3><p>Bygger på handlingsprogrammen från Helsedirektoratet.</p><span class="arrow" aria-hidden="true"></span></a></div>
  </section>
 <section class="select country-view" data-view="usa" aria-labelledby="usa-titel" hidden>
   <a class="back" href="#start">← Tillbaka till landvalet</a>
@@ -169,8 +193,9 @@ button:hover{background:#344940}button:focus-visible,.card:focus-visible{outline
  <section class="select country-view" data-view="europa" aria-labelledby="europa-titel" hidden>
   <a class="back" href="#start">← Tillbaka till start</a>
   <div class="country-title"><svg class="flag" viewBox="0 0 48 32" aria-hidden="true" focusable="false"><rect width="48" height="32" fill="#003399"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(0 24 16) rotate(0 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(30 24 16) rotate(-30 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(60 24 16) rotate(-60 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(90 24 16) rotate(-90 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(120 24 16) rotate(-120 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(150 24 16) rotate(-150 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(180 24 16) rotate(-180 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(210 24 16) rotate(-210 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(240 24 16) rotate(-240 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(270 24 16) rotate(-270 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(300 24 16) rotate(-300 24 5.33)"/><path fill="#ffcc00" d="M24 3.5l.41 1.26h1.32l-1.07.78.41 1.26L24 6.02l-1.07.78.41-1.26-1.07-.78h1.32z" transform="rotate(330 24 16) rotate(-330 24 5.33)"/></svg><h2 id="europa-titel" tabindex="-1">Europa · ESMO</h2></div>
-  <p>Europeiska rekommendationer, med provfrågor på svenska.</p>
-  <div class="grid country-grid"><a class="card esmo" href="./prov-europa-esmo.html"><p class="label">Svenska · 350 frågor</p><h3>GI-onkologi · ESMO</h3><p>Fristående övningsprov i sex diagnosområden, med länkar till källorna.</p><span class="arrow" aria-hidden="true"></span></a></div>
+  <p>Samma ESMO-frågor på svenska och nynorska. Välj språk.</p>
+  <div class="grid country-grid"><a class="card esmo" href="./prov-europa-esmo.html"><p class="label">Svenska · 350 frågor</p><h3>GI-onkologi · ESMO</h3><p>Fristående övningsprov i sex diagnosområden, med länkar till källorna.</p><span class="arrow" aria-hidden="true"></span></a>
+<a class="card esmo" href="./prov-europa-esmo-nn.html" lang="nn"><p class="label">Nynorsk · 350 spørsmål</p><h3>GI-onkologi · ESMO</h3><p>Sjølvstendig øvingsprøve i seks diagnoseområde, med lenkjer til kjeldene.</p><span class="arrow" aria-hidden="true"></span></a></div>
  </section>
  <noscript><p>Öppna prov direkt:</p><ul>
   <li><a href="./prov-sverige-rcc.html">Nationella vårdprogram (RCC)</a></li>
@@ -179,8 +204,9 @@ button:hover{background:#344940}button:focus-visible,.card:focus-visible{outline
   <li><a href="./prov-norge-nynorsk.html">Norske retningslinjer på nynorsk</a></li>
   <li><a href="./prov-norge-bokmal.html">Norske retningslinjer på bokmål</a></li>
   <li><a href="./prov-usa-nci.html">GI-onkologi · NCI (USA)</a></li>
- <li><a href="./prov-europa-esmo.html">GI-onkologi · ESMO (Europa)</a></li></ul></noscript>
- <div class="page-disclosures sketch-layout" role="group" aria-label="Mina prov, information och kontakt">
+ <li><a href="./prov-europa-esmo.html">GI-onkologi · ESMO (svenska)</a></li>
+ <li><a href="./prov-europa-esmo-nn.html" lang="nn">GI-onkologi · ESMO (nynorsk)</a></li></ul></noscript>
+ <div class="page-disclosures sketch-layout" data-portal-ui hidden role="group" aria-label="Mina prov, information och kontakt">
  <details name="startsida-panel" class="page-disclosure mine-disclosure">
   <summary><span class="panel-label">Mina prov</span><span class="panel-teaser">Historik och repetition</span><span class="panel-mark" aria-hidden="true"></span></summary>
   <div class="panel-content">
@@ -211,13 +237,45 @@ button:hover{background:#344940}button:focus-visible,.card:focus-visible{outline
   </details>
  </div>
 </main>
-<footer class="wrap">
+<footer class="wrap" data-portal-ui hidden>
  <div class="credit"><p><strong>Av onkolog Markus Lindqvist.</strong> Fristående utbildningsmaterial, inte ett officiellt specialistprov eller beslutsstöd för enskilda patienter.</p><p><strong>Bildkälla: Bilder från Norden.</strong> Markus Lindqvist, Gabriel Ronge Lindqvist och Johannes Ronge Lindqvist.</p><p class="music-credit"><strong>Musik:</strong> <a href="https://commons.wikimedia.org/wiki/File:Brudmarsch_fr%C3%A5n_Oviken_-_SMV_-_SVA_BB_5338_01.wav">Brudmarsch från Oviken</a>. Statens musikverk / Svenskt visarkiv, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.sv">CC0</a>. Anpassad ljudnivå och mjuka toningar.</p></div>
  
 </footer>
 <script src="./gi-musik.js?v=2" defer></script>
 <script src="./bildspel.js?v=4" defer></script>
-<script src="./provval.js" defer></script>
+<script>
+(() => {
+ const lang = document.documentElement.lang;
+ const views = new Map(Array.from(document.querySelectorAll('[data-view]')).map(v=>[v.dataset.view,v]));
+ const key = 'gi-portal-language';
+ let previous=null;
+ function render(event){
+  const curr=new URL(location.href);
+  const requested = curr.hash.slice(1);
+  const forced = curr.searchParams.get('lang')==='sv';
+  const gate=lang==='sv' && (!requested || requested==='sprak');
+  if(lang==='sv' && !gate && !forced && previous===null){
+   let preference=null;
+   try{preference=sessionStorage.getItem(key);}catch{}
+   if(preference==='nn' && views.has(requested)){
+    location.replace('./nynorsk.html#'+requested);
+    return;
+   }
+  }
+  if(!gate)try{sessionStorage.setItem(key,lang);}catch{}
+  const active = gate ? views.get('sprak') : (views.get(requested)||views.get('start'));
+  for(const panel of views.values()){
+   panel.hidden=panel!==active;
+   panel.classList.toggle('is-entering',!!event && panel===active);
+  }
+  document.querySelectorAll('[data-portal-ui]').forEach(x=>x.hidden=gate);
+  if(event&&previous!==active){active?.querySelector('h2')?.focus({preventScroll:true});window.scrollTo(0,0);}
+  previous=active;
+ }
+ window.addEventListener('hashchange',render);
+ render();
+})();
+</script>
 <script>
 {
  const details=document.getElementById('feedback-forum');

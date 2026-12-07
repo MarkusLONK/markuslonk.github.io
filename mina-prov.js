@@ -142,41 +142,46 @@
  }
  let briefIndex;
  function getStudyIndex(){
-  return briefIndex??=(fetch('./gi-lasindex.json?v=20261206r2',{cache:'no-cache'}).then(r=>{
+  return briefIndex??=(fetch('./gi-lasindex-plan.json',{cache:'no-cache'}).then(r=>{
    if(!r.ok)throw Error('Ämnesregistret kunde inte hämtas.');
    return r.json();
   }).catch(e=>{briefIndex=null;throw e}));
  }
  function showStudy(parent,data,index){
   parent.replaceChildren();
-  if(!window.GILastips)throw Error('Lästipsen kunde inte laddas.');
-  const {top,mapped,legacy}=window.GILastips.score(data,index);
+  if(!window.GILastips)throw Error('Läsplanen kunde inte laddas.');
+  const {top,mapped,misses,legacy}=window.GILastips.score(data,index);
   if(!top.length){
-   add(parent,'p',mapped?'Inga kvarstående felsvar bland de sparade frågorna. Fortsätt gärna träna på fler diagnoser.':'Gör en provomgång och spara den så visas dina första lästips här.');
+   add(parent,'p',!mapped?'Gör och spara en provomgång för att bygga upp din läsplan.'
+    :misses+legacy?'Inget tydligt mönster än. Läs om enskilda felsvar under Provhistorik så länge.'
+    :'Inga kvarstående felsvar bland dina sparade frågor.');
    return;
   }
-  const ul=add(parent,'ol',null,'mine-focus-list');
+  add(parent,'p','Börja här. Läsplanen samlar felsvar från dina sparade omgångar och visar upp till tre områden att fördjupa.');
+  const list=add(parent,'ol',null,'mine-focus-list');
   for(const item of top){
-   const li=add(ul,'li',null,'mine-focus-item');
+   const li=add(list,'li',null,'mine-focus-item');
    add(li,'h4',item.title);
-   const bases=[];
-   if(item.misses)bases.push(item.misses+(item.misses===1?' aktuellt felsvar':' aktuella felsvar'));
-   if(item.legacy)bases.push(item.legacy+(item.legacy===1?' äldre felsvar':' äldre felsvar'));
-   if(item.correct)bases.push(item.correct+' rätt inom området');
-   add(li,'p',bases.join(' · ')+(item.distinct===1?' · Begränsat underlag':''),'mine-note');
+   add(li,'p',item.region,'mine-note');
+   const total=item.misses+item.correct;
+   const older=item.legacy?' · '+item.legacy+' äldre felsvar':'';
+   add(li,'p',(total?item.misses+' av '+total+' frågor besvarades fel enligt dina senast sparade svar'+older:(item.legacy+' äldre felsvar utan fullständig svarshistorik'))+' · '+item.distinct+' olika typer av fall med felsvar','mine-note');
    add(li,'p',item.guide);
    const refs=add(li,'ul',null,'mine-focus-refs');
+   for(const ref of item.refs.slice(0,3))source(add(refs,'li'),{page:ref.chapter,sourceUrl:ref.url});
+   const evidence=add(li,'details',null,'mine-study-how');
+   add(evidence,'summary','Visa vilka frågor som ligger bakom');
+   const details=add(evidence,'ul',null,'mine-focus-refs');
    for(const ref of item.refs){
-    const row=add(refs,'li'); add(row,'strong',ref.region+': ');
-    source(row,{page:ref.chapter,sourceUrl:ref.url});
-    row.append(' (fråga '+ref.id+')');
+    const row=add(details,'li');source(row,{page:ref.chapter,sourceUrl:ref.url});
+    row.append(': '+(ref.ids.length===1?'fråga ':'frågor ')+ref.ids.map(id=>'#'+id).join(', '));
    }
   }
   const how=add(parent,'details',null,'mine-study-how');
-  add(how,'summary','Så väljs dina lästips');
-  add(how,'p','Lästipsen bygger på senast sparade svar. Nya felsvar och felsvar i flera olika typer av kliniska fall väger mer. Ett senare rätt svar på samma fråga ersätter det gamla felsvaret. De norska språkversionerna räknas som samma frågor. Läsråden gäller övning, inte en bedömning av klinisk kompetens.');
-  if(legacy)add(how,'p','Äldre prov sparade bara vilka frågor du fick fel på. De ger svagare lästips och räknas inte som en fullständig svarshistorik.');
-  add(how,'p','Källorna hålls isär eftersom riktlinjer kan skilja sig åt. Vid ändringar i vårdprogrammet, följ alltid den aktuella riktlinjen. Profilen rymmer upp till 300 sparade omgångar.');
+  add(how,'summary','Så tas läsplanen fram');
+  add(how,'p','Vi använder ditt senaste sparade svar per fråga. Felsvar från minst två olika typer av fall behövs för ett lästips. Många varianter av samma fall kan inte ensamma skapa ett lästips. Nyare svar och en större andel felsvar väger tyngre.');
+  if(legacy)add(how,'p','Äldre omgångar sparade bara felsvar. De väger mindre och ingår inte i andelen felsvar.');
+  add(how,'p','Språkversioner av samma prov räknas tillsammans. Olika riktlinjer hålls isär. Läsplanen är ett stöd för övning, inte en bedömning av klinisk kompetens.');
  }
  function mount(root){
   let tab='login', page=0, refresh=0;
@@ -237,7 +242,7 @@
     button(actions,'Spara inte',()=>{clear(sessionStorage,pendingKey);void history()});
    }
    const studyPanel=add(root,'section',null,'mine-focus');studyPanel.id='mina-lastips';
-   add(studyPanel,'h3','Dina prioriterade lästips');
+   add(studyPanel,'h3','Din samlade läsplan');
    const studyContent=add(studyPanel,'div');studyContent.setAttribute('aria-live','polite');
    async function loadStudy(){
     studyContent.replaceChildren('Tar fram dina lästips …');
