@@ -236,7 +236,7 @@ button:hover{background:#344940}button:focus-visible,.card:focus-visible{outline
  <div class="credit"><p><strong>Av onkolog Markus Lindqvist.</strong> Sjølvstendig opplæringsmateriell, ikkje ei offisiell spesialistprøve eller eit beslutningsstøtteverktøy for enkeltpasientar.</p><p><strong>Biletkjelde: Bilder från Norden.</strong> Markus Lindqvist, Gabriel Ronge Lindqvist og Johannes Ronge Lindqvist.</p><p class="music-credit"><strong>Musikk:</strong> <em>Mist of the Shire</em>. Laga av Markus Lindqvist.</p></div>
  
 </footer>
-<script src="./gi-musik.js?v=3" defer></script>
+<script src="./gi-musik-v4.js" defer></script>
 <script src="./bildspel-nn.js?v=1" defer></script>
 <script>
 (() => {
@@ -245,6 +245,7 @@ button:hover{background:#344940}button:focus-visible,.card:focus-visible{outline
  const key = 'gi-portal-language';
  let previous=null;
  function render(event){
+  if(window.giMusicHost?.active)return;
   const curr=new URL(location.href);
   const requested = curr.hash.slice(1);
   const forced = curr.searchParams.get('lang')==='sv';
