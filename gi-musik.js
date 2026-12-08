@@ -8,7 +8,7 @@
 
   const exam = controls.dataset.scope === 'exam';
   const no = ['nb', 'nn'].includes(document.documentElement.lang);
-  const choiceKey = 'gi-music-choice-v1', volumeKey = 'gi-home-music-volume', timeKey = 'gi-music-position-v2';
+  const choiceKey = 'gi-music-choice-v1', volumeKey = 'gi-home-music-volume', timeKey = 'gi-music-position-v3:' + audio.dataset.src;
   const get = (key, persistent = false) => { try { return (persistent ? localStorage : sessionStorage).getItem(key); } catch (_) { return null; } };
   const set = (key, value, persistent = false) => { try { (persistent ? localStorage : sessionStorage).setItem(key, value); } catch (_) {} };
   const clamp = n => Math.max(0, Math.min(1, n));
@@ -36,9 +36,10 @@
     button.textContent = wanted ? (no ? '♫ Musikk på' : '♫ Musik på') : (no ? '♫ Musikk av' : '♫ Musik av');
     retry.hidden = !wanted || playing || !attention;
   }
+  const trackTrim = audio.dataset.src === './nordiska-toner.mp3?v=3' ? .32 : 1;
   function applyLevel() {
-    if (nativeVolume) audio.volume = level;
-    else if (gain) { gain.gain.value = level; audio.muted = false; }
+    if (nativeVolume) audio.volume = level * trackTrim;
+    else if (gain) { gain.gain.value = level * trackTrim; audio.muted = false; }
     else audio.muted = level === 0;
   }
   function initializeGain() {
@@ -46,7 +47,7 @@
     try {
       const engine = new AudioEngine();
       const adjustment = engine.createGain();
-      adjustment.gain.value = level;
+      adjustment.gain.value = level * trackTrim;
       adjustment.connect(engine.destination);
       engine.createMediaElementSource(audio).connect(adjustment);
       context = engine;
