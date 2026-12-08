@@ -152,14 +152,27 @@
  function showStudy(parent,data,index){
   parent.replaceChildren();
   if(!window.GILastips)throw Error('Fekk ikkje lasta leseplanen.');
-  const {top,mapped,misses,legacy}=window.GILastips.score(data,index);
+  const {top,qualifiedMisses,legacy,progress,minimum}=window.GILastips.score(data,index);
+  const locked=progress.filter(p=>p.answered<minimum);
+  const ready=progress.filter(p=>p.answered>=minimum);
+  const titleFor=id=>id==='prov-norge-svenska'?'Noreg · Helsedirektoratet':names[id]||id;
   if(!top.length){
-   add(parent,'p',!mapped?'Ta ei prøve og lagre runden for å byggje opp leseplanen din.'
-    :misses+legacy?'Ikkje noko tydeleg mønster enno. Du kan sjå dei einskilde feilsvara under Prøvehistorikk så lenge.'
-    :'Ingen spørsmål står att med feil svar.');
-   return;
+   if(ready.length) add(parent,'p',qualifiedMisses
+    ?'Ikkje noko tydeleg mønster enno i prøvene som har nådd grensa. Svar gjerne på fleire spørsmål frå andre delar av prøva.'
+    :'Ingen spørsmål står att med feil svar i prøvene som har nådd grensa.');
+   else add(parent,'p','For å få ein samla leseplan må du svare på minst '+minimum+' ulike spørsmål i same prøve. Du kan framleis gå gjennom kvart feilsvar i repetisjonsarket.');
   }
-  add(parent,'p','Start her. Leseplanen samlar feilsvar frå rundane du har lagra, og viser opptil tre område du kan fordjupe deg i.');
+  if(locked.length){
+   const box=top.length?add(parent,'details',null,'mine-study-how'):add(parent,'section');
+   add(box,top.length?'summary':'h4','Så langt har du kome mot ein leseplan');
+   const countList=add(box,'ul',null,'mine-focus-refs');
+   for(const {edition,answered} of locked){
+    add(countList,'li',titleFor(edition)+': '+answered+' av '+minimum+' ulike spørsmål. Svar på '+(minimum-answered)+' til.');
+   }
+  }
+  if(legacy) add(parent,'p','Eldre rundar som berre lagra feilsvar, tel ikkje mot grensa på '+minimum+' spørsmål. Du finn framleis feilsvara i prøvehistorikken.','mine-note');
+  if(!top.length) return;
+  add(parent,'p','Start her. Leseplanen viser opptil tre område frå prøver der du har svart på minst 50 ulike spørsmål.');
   const list=add(parent,'ol',null,'mine-focus-list');
   for(const item of top){
    const li=add(list,'li',null,'mine-focus-item');
@@ -182,8 +195,7 @@
   const how=add(parent,'details',null,'mine-study-how');
   add(how,'summary','Slik blir leseplanen laga');
   add(how,'p','Vi bruker det sist lagra svaret ditt på kvart spørsmål. Det må vere feilsvar frå minst to ulike typar tilfelle for å gi eit lesetips. Mange variantar av same tilfelle kan ikkje åleine gi eit lesetips. Nyare svar og ein større del feilsvar tel meir.');
-  if(legacy)add(how,'p','I eldre rundar blei berre feilsvara lagra. Dei tel mindre og er ikkje med når vi reknar ut kor stor del som var feil.');
-  add(how,'p','Språkversjonar av same prøve blir rekna saman. Ulike retningslinjer blir haldne frå kvarandre. Leseplanen er eit hjelpemiddel til øving, ikkje ei vurdering av klinisk kompetanse.');
+  add(how,'p','Grensa gjeld per prøve. Språkversjonar av same prøve blir rekna saman, og same spørsmål tel berre éin gong. Leseplanen er eit hjelpemiddel til øving, ikkje ei vurdering av klinisk kompetanse.');
  }
  function mount(root){
   let tab='login', page=0, refresh=0;

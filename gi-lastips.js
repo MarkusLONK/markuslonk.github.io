@@ -14,6 +14,7 @@
  };
  const region=(e,url)=>e==='prov-europa-esmo'?'Europa · ESMO':e==='prov-usa-nci'?'USA · NCI':e.startsWith('prov-norge-')?'Norge · Helsedirektoratet':url?'Sverige · RCC':'Sverige · GI-kompendiet';
  const rectalPreop={title:'Rektalcancer · behandling före operation',guide:'Börja med riskfynd och val av behandlingsupplägg före operation.'};
+ const secondary='Titta också på ';
  const chapterGuide='Börja med avsnitten nedan. De hör till samma kapitel i källan.';
  function describe(area,url){
   const [d,t]=area.split('.');
@@ -46,11 +47,18 @@
   return {...generic,key:source.origin+source.pathname.replace(/\/$/,'')+'|'+area};
  }
  function score(data,index,now=Date.now()){
-  const groups=new Map();
-  let mapped=0,correct=0,misses=0,legacy=0;
-  for(const [edition,records] of Object.entries(data.evidence||{})){
+  const minimum=50, groups=new Map(), banks=new Map(), progress=[];
+  // Normalize defensively; the study API already merges the Norwegian language editions.
+  const canonical=e=>e.startsWith('prov-norge-')?'prov-norge-svenska':e==='prov-europa-esmo-nn'?'prov-europa-esmo':e==='prov-usa-nci-nn'?'prov-usa-nci':e;
+  for(const [name,records] of Object.entries(data.evidence||{})){
+   const edition=canonical(name);
    if(!Object.hasOwn(index,edition)||!Array.isArray(records))continue;
-   const byQuestion=new Map();
+   if(!banks.has(edition))banks.set(edition,[]);
+   for(const record of records)banks.get(edition).push(record);
+  }
+  let mapped=0,correct=0,misses=0,legacy=0;
+  for(const [edition,records] of banks){
+   const byQuestion=new Map(), answered=new Set();
    for(const record of records){
     if(!Array.isArray(record))continue;
     const [id,status,at,version]=record;
@@ -58,22 +66,35 @@
     if(!Array.isArray(meta)||![0,1,2].includes(status)||!Number.isFinite(at))continue;
     const minVersion=meta[4];
     if(minVersion&&(version??1)<minVersion)continue;
+    if(status===0||status===1)answered.add(String(id));
     const prev=byQuestion.get(String(id));
     if(!prev||at>prev[2]||(at===prev[2]&&(version??1)>(prev[3]??1)))byQuestion.set(String(id),record);
    }
-   for(const [id,status,at] of byQuestion.values()){
+   const saved=[...byQuestion.values()];
+   if(saved.length)progress.push({edition,answered:answered.size});
+   mapped+=saved.length;
+   if(answered.size<minimum){
+    legacy+=saved.filter(([,status])=>status===2).length;
+    continue;
+   }
+   for(const [id,status,at] of saved){
     const [area,family,chapter,url]=index[edition][id], src=region(edition,url);
     const group=describe(area,url), key=edition+'|'+src+'|'+group.key;
-    if(!groups.has(key))groups.set(key,{...group,region:src,families:new Map(),refs:new Map(),misses:0,correct:0,legacy:0});
+    if(!groups.has(key))groups.set(key,{...group,region:src,families:new Map(),refs:new Map(),subjects:new Map(),misses:0,correct:0,legacy:0});
     const g=groups.get(key);
     if(!g.families.has(family))g.families.set(family,{wrong:0,right:0,legacy:0,newest:0});
     const f=g.families.get(family);
     const r=.3+.7*Math.pow(.5,Math.max(0,now-at)/(90*86400000));
-    mapped++;
     if(status===0){f.right+=r;g.correct++;correct++;continue}
     if(status===1){f.wrong+=r;g.misses++;misses++;}
     else{f.legacy+=r;g.legacy++;legacy++;}
     f.newest=Math.max(f.newest,r);
+    const subject=area.split('.')[1];
+    if(subject&&subject!=='general'&&topics[subject]){
+     if(!g.subjects.has(subject))g.subjects.set(subject,new Map());
+     const cases=g.subjects.get(subject);
+     cases.set(family,Math.max(cases.get(family)||0,r*(status===1?1:.25)));
+    }
     const linkKey=url||chapter;
     if(!g.refs.has(linkKey))g.refs.set(linkKey,{chapter,url,ids:[],families:new Map()});
     const ref=g.refs.get(linkKey);
@@ -102,10 +123,17 @@
    const section=refs[0]?.chapter;
    const title=g.sectionTitle&&section&&String(section).replace(/[\d.\s]/g,'').length>4
     ?g.title.split(' · ')[0]+' · '+section:g.title;
-   top.push({key,title,guide:g.sectionTitle?chapterGuide:g.guide,region:g.region,refs,priority,distinct,misses:g.misses,correct:g.correct,legacy:g.legacy});
+   const rankedSubjects=[...g.subjects].map(([tag,cases])=>({tag,weight:[...cases.values()].reduce((a,b)=>a+b,0),distinct:cases.size}))
+    .sort((a,b)=>b.weight-a.weight||b.distinct-a.distinct||a.tag.localeCompare(b.tag));
+   const first=rankedSubjects[0], second=rankedSubjects[1];
+   const guide=g.sectionTitle&&first
+    ?topics[first.tag][1]+(second&&second.distinct>=2&&second.weight>=first.weight*.55?' '+secondary+topics[second.tag][0].toLocaleLowerCase()+'.':'')
+    :g.sectionTitle?chapterGuide:g.guide;
+   top.push({key,title,guide,region:g.region,refs,priority,distinct,misses:g.misses,correct:g.correct,legacy:g.legacy});
   }
   top.sort((a,b)=>b.priority-a.priority||b.distinct-a.distinct||a.key.localeCompare(b.key));
-  return {top:top.slice(0,3),mapped,misses,correct,legacy};
+  progress.sort((a,b)=>b.answered-a.answered||a.edition.localeCompare(b.edition));
+  return {top:top.slice(0,3),mapped,misses,correct,legacy,progress,minimum,qualifiedMisses:[...groups.values()].reduce((n,g)=>n+g.misses+g.legacy,0)};
  }
  if(typeof module!=='undefined')module.exports={score};
  if(typeof window!=='undefined')window.GILastips={score};
