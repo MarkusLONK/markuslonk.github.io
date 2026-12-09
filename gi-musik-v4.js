@@ -36,7 +36,9 @@
     return;
   }
   const no = ['nb', 'nn'].includes(document.documentElement.lang);
-  const choiceKey = 'gi-music-choice-v1', volumeKey = 'gi-home-music-volume', timeKey = 'gi-music-position-v3:' + audio.dataset.src;
+  // Standalone quiz pages from the previous release use the old cache key.
+  const source = audio.dataset.src === './nordiska-toner.mp3?v=3' ? './nordiska-toner.mp3?v=4' : audio.dataset.src;
+  const choiceKey = 'gi-music-choice-v1', volumeKey = 'gi-home-music-volume', timeKey = 'gi-music-position-v3:' + source;
   const get = (key, persistent = false) => { try { return (persistent ? localStorage : sessionStorage).getItem(key); } catch (_) { return null; } };
   const set = (key, value, persistent = false) => { try { (persistent ? localStorage : sessionStorage).setItem(key, value); } catch (_) {} };
   const clamp = n => Math.max(0, Math.min(1, n));
@@ -66,7 +68,7 @@
     retry.hidden = !wanted || playing || !attention;
     childSync?.({wanted, attention:!retry.hidden, percent:Math.round(level*100), volumeSupported:nativeVolume||!!AudioEngine});
   }
-  const trackTrim = audio.dataset.src === './nordiska-toner.mp3?v=3' ? .32 : 1;
+  const trackTrim = source === './nordiska-toner.mp3?v=3' ? .32 : 1;
   function applyLevel() {
     if (nativeVolume) audio.volume = level * trackTrim;
     else if (gain) { gain.gain.value = level * trackTrim; audio.muted = false; }
@@ -109,7 +111,7 @@
     retryRequested = false;
     if (!audio.hasAttribute('src') || audio.error) {
       const hadError = Boolean(audio.error);
-      audio.src = audio.dataset.src;
+      audio.src = source;
       if (hadError) audio.load();
     }
     const attempt = audio.play();
